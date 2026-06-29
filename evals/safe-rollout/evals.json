@@ -1,0 +1,23 @@
+{
+  "skill_name": "safe-rollout",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're turning on the new checkout flow for all users on Monday. It touches payments, so I'm nervous. Ship it in a way we can undo fast.",
+      "expected_output": "Decouples deploy from release: ships the checkout change behind a feature flag, off by default, so deploy and release are separate events. Rolls out gradually to a representative canary judged against the concurrent control (not an absolute target), watching SLOs, with stage sizes and decision thresholds framed as per-service calibration, not a standard ladder. Keeps flag-off/revert as the first and fastest response (seconds, no redeploy), rehearses the rollback including any side effects already written, adds a kill switch for the payment dependency, and records an owner + removal task for the flag. Does not deploy to 100% at once or roll forward a fix under pressure.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Put the new recommendation model behind a flag and roll it out carefully — last time we shipped a model to everyone it tanked engagement and we couldn't roll back quickly.",
+      "expected_output": "Wraps the model behind a feature flag and releases progressively (canary/percentage) while comparing the canary against the live baseline, so a regression is caught on a small slice. Makes rollback a config flip (flag off) rather than a redeploy, and verifies the rollback path actually works. Treats canary percentages and promote/hold/rollback deltas as tunable examples. Calls out flag cleanup with an owner once fully rolled out. Distinguishes this proactive rollout from reacting to a live incident.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We keep accumulating feature flags and never removing them — there are like 150 now. And I'm about to add another for this launch. What's the right discipline?",
+      "expected_output": "Treats flags as inventory with a carrying cost: each stale flag is an untested dead code path. Recommends assigning an owner and a removal task at flag-creation time and retiring the flag promptly once the change is fully rolled out, while noting the cleanup window is a team convention (sources disagree from 'a week or two' to quarterly), so the team should own the number rather than inherit one. For the new launch flag, sets it up with an owner and removal trigger from the start, and suggests prioritizing removal of the worst existing mega-flags.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill_name": "subagent-context-hygiene",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to map how authentication flows through this unfamiliar monorepo — it means grepping hundreds of files and reading a lot of them. I want the answer in my working session, but last time I did this the raw file contents flooded my context and the agent got useless afterward. How should I do it?",
+      "expected_output": "Delegates the heavy read to an isolated subagent window rather than doing it in the main session, with a bounded brief (map the auth flow; here are the entry points) — neither flooded with the whole repo nor starved. Has the subagent return only a short, signal-dense summary (the flow, the key files), keeping the raw file contents out of the main context. References any long output by file path instead of pasting it, because pasted material stays resident and is re-read every turn. Keeps the main thread for the plan and decisions. Distinguishes this from parallel-orchestration (fanning independent work across agents for speed) — here the goal is keeping the single main window clean.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm running a controller agent that dispatches subtasks, but after a context compaction it keeps re-doing subtasks it already finished, and it loves pasting giant 2000-line reports back into the main thread. How do I keep this clean?",
+      "expected_output": "Identifies two fixes: (1) maintain a progress.md (or equivalent durable file) that survives compaction, recording dispatched and completed work, so the controller resumes exactly instead of re-dispatching finished tasks; (2) stop pasting large reports into the main prompt — have subagents return short, signal-dense summaries and reference the full report by file path, since anything pasted is resident and re-read every turn. Reinforces that heavy reading/verification runs in isolated windows and only summaries re-enter the main context, and warns against delegating work that genuinely needs the whole context.",
+      "files": []
+    }
+  ]
+}

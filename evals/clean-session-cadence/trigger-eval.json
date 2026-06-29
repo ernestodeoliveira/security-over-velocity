@@ -1,0 +1,22 @@
+[
+  {"query": "this feature is huge and I'm tempted to have the agent build it all in one go — how should I break the work and run the sessions?", "should_trigger": true},
+  {"query": "my context window keeps filling up and the agent gets dumber by the end — how do I keep sessions clean?", "should_trigger": true},
+  {"query": "should I plan in one session and implement in a separate one? how do I carry the plan across?", "should_trigger": true},
+  {"query": "break this epic into vertical slices and keep the plan as a durable artifact the next session can pick up", "should_trigger": true},
+  {"query": "the agent's output went bad after a long session and I lost the thread — how do I make a bad run cheap to throw away?", "should_trigger": true},
+  {"query": "how do I keep the context window from getting too full during a long build?", "should_trigger": true},
+  {"query": "persist the plan to disk and compact the status back into it between sessions so nothing gets lost", "should_trigger": true},
+  {"query": "i keep doing one giant session per feature and it drifts — what's a cleaner cadence?", "should_trigger": true},
+  {"query": "we burned a whole session and the work was wrong; how do I structure this so each slice is small and recoverable?", "should_trigger": true},
+  {"query": "i want to do research, then planning, then implementation in clean separate passes — how do i set that up?", "should_trigger": true},
+  {"query": "this task needs reading 40 files — delegate that to a subagent and just return a condensed summary to me", "should_trigger": false},
+  {"query": "our long agent runs are costing too much money — how do I bring the spend down?", "should_trigger": false},
+  {"query": "split this independent work across several agents running in parallel to finish faster", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria before we start coding this", "should_trigger": false},
+  {"query": "delegate the implementation to a cheaper executor model and keep planning on the strong one", "should_trigger": false},
+  {"query": "set up the project's context and rules files so the agent knows our conventions", "should_trigger": false},
+  {"query": "give each parallel agent its own git worktree so they don't collide", "should_trigger": false},
+  {"query": "record this correction as a lesson so the agent stops repeating it", "should_trigger": false},
+  {"query": "write a failing test first for this function, TDD style", "should_trigger": false},
+  {"query": "run the security review on the pending diff", "should_trigger": false}
+]

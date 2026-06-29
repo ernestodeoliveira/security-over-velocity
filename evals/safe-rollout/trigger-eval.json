@@ -1,0 +1,22 @@
+[
+  {"query": "we're turning on the new checkout flow for all users monday, it touches payments — ship it so we can undo fast", "should_trigger": true},
+  {"query": "put the new recommendation model behind a flag and roll it out gradually", "should_trigger": true},
+  {"query": "i want to canary the new search ranking before everyone gets it", "should_trigger": true},
+  {"query": "how do we ship this risky pricing change so we can revert in seconds if it breaks", "should_trigger": true},
+  {"query": "the onboarding redesign is ready, ship it to prod but i'm worried it'll hurt conversion", "should_trigger": true},
+  {"query": "we need a kill switch for the new third-party fraud check in case it goes down", "should_trigger": true},
+  {"query": "set up a blue-green / percentage rollout for the api so we can flip back fast", "should_trigger": true},
+  {"query": "we have 150 stale feature flags nobody cleaned up and i'm adding another for this launch, what's the discipline", "should_trigger": true},
+  {"query": "roll this change out to 5% first and watch the error rate before going wider", "should_trigger": true},
+  {"query": "decouple deploy from release for the new billing feature so turning it on is separate from deploying it", "should_trigger": true},
+  {"query": "rename the user_email column to email across the whole users table without downtime", "should_trigger": false},
+  {"query": "prod is down, the last deploy broke it — roll it back right now", "should_trigger": false},
+  {"query": "the payment provider keeps failing intermittently, add retries and a circuit breaker in the code", "should_trigger": false},
+  {"query": "add metrics and alerts so we can tell if the new service is healthy", "should_trigger": false},
+  {"query": "migrate our order event payloads from the v1 format to v2", "should_trigger": false},
+  {"query": "review the PR for the new flag-gated feature", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for the pricing feature", "should_trigger": false},
+  {"query": "design the api contract for the new pricing endpoints", "should_trigger": false},
+  {"query": "the checkout page is slow on mobile, optimize the load time", "should_trigger": false},
+  {"query": "we got paged at 2am, the error budget is burning fast — what's the runbook", "should_trigger": false}
+]

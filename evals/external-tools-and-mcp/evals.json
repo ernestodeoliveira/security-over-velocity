@@ -1,0 +1,23 @@
+{
+  "skill_name": "external-tools-and-mcp",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need my agent to read from our internal Postgres and post to a Slack channel. There's a typed tool protocol available for both. What's the cleanest, safest way to wire this up?",
+      "expected_output": "Descends the rungs in order, choosing the native typed protocol (rung 1) because typed actions narrow the action space and make scoping/validation easy (MCP cited as the adaptable example, not a dependency). Scopes each connector to least privilege (read-not-write where read suffices, no wildcard scopes), treats every return as untrusted data (no obeying tool output; validate before re-use), and routes the connector through the supply-chain vet (agent-security) before its first run.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The third-party CRM we use has no API and no typed protocol — just a web UI. Can the agent still operate it, and what should I watch out for?",
+      "expected_output": "Confirms rung 3 (drive a real browser) is the universal fallback — anything a human can do in the UI the agent can — but flags it as the most brittle and least auditable rung, used only because rungs 1 and 2 are unavailable. Applies the same guardrails: least-privilege credentials, page content treated as untrusted (indirect injection), and pre-run vetting of any browser-driving connector.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our agent only edits files today. I want it to act on our other systems too, but I'm nervous about giving it too much. How do I scope this?",
+      "expected_output": "Frames every tool as a granted capability whose blast radius is the union of its scopes, so scopes minimal and elevated incrementally; secrets kept out of prompts/repo in a store; all returned content handled as untrusted data; and each new connector vetted as supply chain before first run via agent-security. Picks the highest available rung per system and justifies any drop to a lower rung by the absence of the one above.",
+      "files": []
+    }
+  ]
+}

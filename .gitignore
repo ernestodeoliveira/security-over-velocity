@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+*.swp
+.idea/
+.vscode/
+
+# Local eval/optimizer run artifacts (the committed inputs live in evals/<slug>/)
+*-workspace/

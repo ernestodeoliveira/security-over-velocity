@@ -1,0 +1,188 @@
+{
+  "skill_name": "resilience-and-error-handling",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when writing code that touches anything that can fail or be slow \u2014 a network call, disk or IO, a database, a third-party API, a queue \u2014 so the unhappy paths are handled on purpose instead of only the happy one, even when the request says nothing about resilience. It covers the failure-mode toolkit: a timeout on every remote call, retries with exponential backoff and jitter restricted to idempotent operations, idempotency keys for the rest, a retry budget so retries can't amplify into an outage, circuit breakers and bulkheads to contain a failing dependency, and graceful degradation to a fallback rather than a blank screen. For finding the root cause of a specific bug that's systematic-debugging, for seeing failures in production that's production-observability, and for the live incident itself that's incident-response \u2014 this is the in-code defense that runs before any of them are needed.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 14,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 608.5,
+  "results": [
+    {
+      "query": "the third-party shipping api times out sometimes and our whole request hangs then 500s, make it robust",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "make our POST /charge endpoint safe to retry without double-charging the card",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "add retries with backoff to the flaky inventory service call",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "when redis is down our entire product page errors out, the cache shouldn't take the page with it",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we only coded the happy path for the checkout integration, harden the failure cases",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i'm calling five external apis in this handler and none of them have timeouts, fix that",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "add a circuit breaker so a failing dependency doesn't take down the whole service",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our retries are causing a retry storm and making outages worse, sort out the retry strategy",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the email service is flaky, degrade gracefully instead of failing the whole signup",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "wrap the external calls so one slow dependency doesn't exhaust our thread pool",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the orders endpoint throws a 500 for some users, find the root cause",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "prod is down right now, the payment service is throwing errors for everyone",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "add metrics and tracing so we can see when the dependency fails",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the search endpoint is slow under load, profile it and optimize it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "ship the new fraud-check integration behind a feature flag and canary it to 5% first",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "migrate the schema to add a retry_count column without downtime",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review the PR that adds the new http client wrapper",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the api contract for the new external integration",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write a failing test first for the new discount logic",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the deploy broke prod and the error rate is spiking, what's the mitigation right now",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

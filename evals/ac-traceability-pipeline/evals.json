@@ -1,0 +1,23 @@
+{
+  "skill_name": "ac-traceability-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our team closes a lot of tickets and merges a lot of PRs, but at the end of a feature nobody can actually say whether we met what was required. How do we fix that?",
+      "expected_output": "Makes the backlog the system of record and records a trace convention (a feature groups its acceptance criteria; a merged change names the criterion it closes via the tracker's linking/auto-close — GitHub/GitLab as adaptable examples). Requires each criterion be testable/observable so a test is the evidence, runs an evidence-bearing Check before Ship (separating output from outcome), attaches the verifying artifact to the item rather than closing on a status flag, and reconciles local vs shared state at session start/end. Notes it's a team pattern.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Isn't this just our Definition of Done? Why do we need acceptance criteria traced separately too?",
+      "expected_output": "Distinguishes the two layers: acceptance criteria are per-item, functional conditions for a single requirement; the Definition of Done is universal and covers the whole increment (quality, tests, docs, security, non-functional). An item can meet all its criteria and still violate the Definition of Done, so both gate and neither subsumes the other. Avoids presenting them as twin Scrum concepts (Definition of Done is a Scrum term; acceptance criteria is not). Points to definition-of-done for the universal checklist.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We marked the story done because the PR merged, but later found a required behavior was missing. How do we stop that?",
+      "expected_output": "Roots the failure in output recorded as outcome (a status flag treated as proof). Fixes it with testable/observable criteria, an evidence-bearing Check that attaches the verifying artifact (test run/review approval) before the item is closed, and a backward trace from every test/commit to its criterion. Flags closing-keyword surprises (auto-close often only fires on merges to the default branch) and backlog drift as why links rot.",
+      "files": []
+    }
+  ]
+}

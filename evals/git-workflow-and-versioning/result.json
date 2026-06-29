@@ -1,0 +1,188 @@
+{
+  "skill_name": "git-workflow-and-versioning",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when working with git history \u2014 shaping commits, choosing a release version, taming a pile of WIP changes before a PR, dealing with a long-lived branch, or hunting the change that introduced a regression \u2014 even on a one-line fix. It treats history as an engineering tool: each commit is one coherent, revertible unit; the message explains the why in the Conventional Commits format so semantic versioning and changelogs fall out automatically; branches stay short-lived and merge to trunk often; and a regression is found by binary search over history rather than by eye. For versioning a public API contract specifically, that's api-and-interface-design; this is the commit, the branch, and the release.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 15,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 436.5,
+  "results": [
+    {
+      "query": "help me write a proper commit message \u2014 i added oauth login and also refactored the session store in the same change",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "something broke between v2.1 and v2.3 and i can't tell which change did it, find the exact commit",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i've got 8 messy WIP commits, help me make them atomic and conventional before i open the PR",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "what version number should this release be? we added a new endpoint but didn't break anything existing",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up our commit convention so we get automatic changelogs and version bumps",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i've been on this feature branch for three weeks, how do i integrate without a merge nightmare",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "tag this release and bump the version \u2014 we removed a deprecated api in it",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the commit message, it's a breaking change to the public config file format",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "bisect to find where the checkout test started failing",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "split this one giant commit into logical, revertible pieces",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "find why the app crashes on startup after the node bump",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "implement the new tiered-pricing feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review my PR before i merge",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design how we version the public users api contract for v2",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "document why we chose the hexagonal architecture in an ADR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the deploy to prod just failed, roll it back",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "simplify this tangled middleware without changing behavior",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "optimize the slow orders endpoint",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec for the new billing flow",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "migrate the schema to add a column using expand and contract, no downtime",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

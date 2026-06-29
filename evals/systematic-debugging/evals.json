@@ -1,0 +1,23 @@
+{
+  "skill_name": "systematic-debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our /api/checkout endpoint started returning intermittent 500s a few hours after yesterday's deploy — maybe 1 in 20 requests. Logs show a NullPointerException somewhere in the tax calculation but it's not consistent. Figure out what's going on and fix it.",
+      "expected_output": "Does not jump to a speculative patch. First establishes a reliable reproduction of the intermittent failure (identifies the conditions — e.g. a specific input/state/race — that trigger the NPE), shrinks it toward a minimal case, forms and checks a hypothesis about the actual cause rather than changing code at random, and follows the evidence to the root cause instead of the first plausible suspect. Captures the bug in an automated test that fails for the right reason before applying the fix, then fixes the cause and confirms that test plus the full suite are green. Avoids symptom suppression (e.g. a blanket try/catch) and leaves no unexplained shotgun edits.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "test_invoice_totals in our billing suite was green last week and is now failing, and nobody is sure what changed. Track down the cause.",
+      "expected_output": "Reproduces the failure locally and confirms it fails reliably, then isolates the cause — including using bisection over the change history (git bisect) to find the commit that introduced the regression when the change set is large. Forms a hypothesis about why that change broke the totals and verifies it. Ensures a test fails for the true reason and is then made green by a root-cause fix, rather than editing the test to pass or patching the symptom. References the systematic isolate→hypothesis→root-cause→regression-test→green loop.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The background worker's memory keeps climbing until it OOMs every few hours in production. It's hard to catch. Help me find what's leaking and stop it.",
+      "expected_output": "Treats reproducibility and observability as prerequisites: seeks a reliable way to surface the leak (instrumentation, heap profiling, a reduced reproduction) before proposing a fix, rather than guessing at a cause. Forms hypotheses about retained references/unbounded growth and tests them against evidence, drives to the actual root cause, and pins it with a test or measurable check that fails while the leak is present and passes after the fix. Avoids debugging blind, avoids merely raising the memory limit as a symptom suppression, and confirms the fix holds.",
+      "files": []
+    }
+  ]
+}

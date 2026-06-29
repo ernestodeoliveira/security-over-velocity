@@ -1,0 +1,22 @@
+[
+  {"query": "i need to add a NOT NULL email column to a 50 million row users table without downtime", "should_trigger": true},
+  {"query": "rename user_email to email everywhere without breaking the running app", "should_trigger": true},
+  {"query": "we're changing the orders event payload from v1 to v2, migrate it without breaking the consumer teams", "should_trigger": true},
+  {"query": "split the monolithic users table into users and profiles with zero downtime", "should_trigger": true},
+  {"query": "backfill the new currency column for all historical transactions", "should_trigger": true},
+  {"query": "change the stored date format from epoch ints to ISO strings across the whole db", "should_trigger": true},
+  {"query": "we need to drop the legacy status column but i'm scared something still reads it", "should_trigger": true},
+  {"query": "migrate the serialized cache blob format from pickle to json without an outage", "should_trigger": true},
+  {"query": "alter the schema to add foreign keys, but the service can't go down", "should_trigger": true},
+  {"query": "we're moving the address out of a json field into its own table, do it without downtime", "should_trigger": true},
+  {"query": "roll out the new checkout feature gradually behind a flag", "should_trigger": false},
+  {"query": "the migration script crashed halfway with a constraint error, debug it", "should_trigger": false},
+  {"query": "design the v2 api contract for the orders endpoints", "should_trigger": false},
+  {"query": "document why we picked event sourcing in an ADR", "should_trigger": false},
+  {"query": "add a timeout and retry to the slow database call so it doesn't hang", "should_trigger": false},
+  {"query": "prod db is down, the migration locked the table and everything's hanging — help now", "should_trigger": false},
+  {"query": "the orders list query takes 3 seconds, profile it and make it faster", "should_trigger": false},
+  {"query": "review the PR with the new migration file", "should_trigger": false},
+  {"query": "set up the ci gates that run migrations against staging before merge", "should_trigger": false},
+  {"query": "write the spec for the new reporting schema feature", "should_trigger": false}
+]

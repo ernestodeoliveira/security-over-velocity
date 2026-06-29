@@ -1,0 +1,22 @@
+[
+  {"query": "I want to act as the orchestrator on this feature — plan it and decompose it, then hand the implementation to a cheaper executor agent and you do the review. How do I set that up?", "should_trigger": true},
+  {"query": "We're delegating the actual coding to a sub-agent. What's the right way to split who plans, who writes the code, and who verifies it?", "should_trigger": true},
+  {"query": "make this change: add a retry-with-backoff wrapper around the three outbound HTTP calls in client.py and update the tests", "should_trigger": true},
+  {"query": "I'm running a fleet of coding agents to clear a backlog of refactor tickets. I want a lead agent coordinating and the cheap agents doing edits so I'm not paying top-tier prices for boilerplate. How do I structure roles?", "should_trigger": true},
+  {"query": "should the same agent that plans the work also be the one that writes the code and signs off on it? feels like it'd just rubber-stamp itself", "should_trigger": true},
+  {"query": "i want the expensive model to do the thinking and a cheaper model to actually type out the implementation. what's the pattern for that without quality dropping?", "should_trigger": true},
+  {"query": "Delegate the implementation of the CSV export endpoint to an executor and review what comes back — I don't want to write this one myself.", "should_trigger": true},
+  {"query": "Set up a planner/executor loop for this migration: break it into steps, hand each step off, and verify each one before moving on.", "should_trigger": true},
+  {"query": "the orchestrator keeps just editing the code itself instead of delegating, and then approving its own work. how should the roles actually be separated?", "should_trigger": true},
+  {"query": "I want to keep my planning model out of the diff entirely — it should only read the code to verify, and a cheaper model does every edit. Is that the right division of labor and how do I enforce it?", "should_trigger": true},
+  {"query": "Can you write me the actual brief I'll hand to the executor — the context, the exact change, and the check it has to pass? I just need the delegation prompt itself, the roles are already set.", "should_trigger": false},
+  {"query": "I've already got my orchestrator/executor split working. Now I want to dial in how much to spend — when is it worth bumping the implementer to a more capable tier vs leaving it cheap?", "should_trigger": false},
+  {"query": "My orchestrator and executor roles are settled. How do I fan the same delegated change out across ten executors running at once and reconcile their results?", "should_trigger": false},
+  {"query": "Review this diff before I merge it — fresh eyes, walk the correctness/readability/architecture/security/performance axes and flag anything sketchy.", "should_trigger": false},
+  {"query": "Do a dedicated security pass on this PR against the OWASP Top 10 — auth, injection, access control.", "should_trigger": false},
+  {"query": "I got a pile of code-review comments back. Help me work through each one rigorously instead of just agreeing and applying everything.", "should_trigger": false},
+  {"query": "Turn this vague feature request into a proper spec with acceptance criteria before anyone writes code.", "should_trigger": false},
+  {"query": "Write the failing tests first for this bug fix, then we'll implement against them.", "should_trigger": false},
+  {"query": "Is this work actually done? Help me check it against the definition of done before I call it finished.", "should_trigger": false},
+  {"query": "Help me design the solution architecture for the new notifications service — components, data flow, the tradeoffs between a queue and a cron poller.", "should_trigger": false}
+]

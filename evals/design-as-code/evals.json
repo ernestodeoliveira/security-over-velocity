@@ -1,0 +1,23 @@
+{
+  "skill_name": "design-as-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building our marketing site and the agent keeps producing the same generic look — gradient hero, three identical rounded cards. I want it genuinely on-brand and consistent. How do I set that up?",
+      "expected_output": "Writes a brand contract as the single source of truth (design tokens, voice/tone, layout grammar, banned defaults that exclude the generic aesthetic), generates every surface from those tokens so styles and components can't drift, and gates the contract at the PR with deterministic checks only (banned-word/copy lint + token-file diff) — keeping subjective 'on-brand' judgment in human review. Locks the checks via deterministic-gates.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make sure the new dashboard is accessible. What contrast and touch-target sizes do I need to hit for WCAG AA?",
+      "expected_output": "States the correct AA numbers: text contrast >=4.5:1 (>=3:1 large), non-text/UI contrast >=3:1 compared unrounded, visible keyboard focus, full keyboard operability, and pointer target >=24x24 CSS px (WCAG 2.2 SC 2.5.8, AA). Explicitly corrects the common 44x44 claim — that's AAA (SC 2.5.5) / platform HIG (Apple 44pt, Material 48dp), not AA — and notes target size is the hit area not the glyph, and automated scans are necessary but not sufficient.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "This feature's UI state is getting prop-drilled through a bunch of components that don't even use it. How should I manage it?",
+      "expected_output": "Walks the state-management ladder by increasing scope — local state, lift, context, URL for shareable view state (filters/tab/selected id), server-state cache, global store — stopping at the lowest tier that can own the state, because each step up adds coupling. Names prop-drilling through non-consuming components as the smell to fix, and warns against over-correcting into a global store for what a lifted value or URL param would hold.",
+      "files": []
+    }
+  ]
+}

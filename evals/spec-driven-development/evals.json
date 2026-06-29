@@ -1,0 +1,23 @@
+{
+  "skill_name": "spec-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need to add a 'password reset via email' flow to the auth service in src/auth/. The PM ticket AUTH-214 just says 'users can reset their forgotten password by email, should be secure and not annoying'. Can you build it?",
+      "expected_output": "Rather than jumping straight to code on the spot, the skill writes a spec first capturing the what (password-reset-via-email flow) and the why, and marks the under-specified parts as [NEEDS CLARIFICATION] instead of guessing: token expiry window, single-use vs reusable reset link, rate limiting on requests, what 'secure' and 'not annoying' mean concretely. It enumerates testable acceptance criteria (e.g. 'WHEN a valid reset token is used within its expiry window, the password is updated and the token is invalidated'; 'WHEN an expired token is used, the system returns an error and does not change the password') including edge and failure cases, routes the open questions back to the user, and notes each AC will become a failing test before implementation, with each commit referencing the AC it satisfies.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I sketched out the plan for the new CSV import feature in our chat above — looks complete to me. Go ahead and implement it in src/importers/csv.py.",
+      "expected_output": "The skill recognizes the chat plan as prose, not an executable contract, and declines to treat it as the spec by itself. It converts the plan into a written spec on disk with concrete, testable acceptance criteria covering the import behavior plus edge cases (malformed rows, encoding, duplicate headers, empty file, oversized file), surfaces any remaining ambiguity as [NEEDS CLARIFICATION], and explains that each AC becomes a test that fails first before src/importers/csv.py is written, with commits tied back to the criteria. It notes the disciplined mode typically ships faster here by avoiding mid-flight debug loops.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Quick change for the billing dashboard (BILL-77): when an invoice total is exactly zero, the UI should show 'No charges this period' instead of '$0.00'. Should be a tiny diff.",
+      "expected_output": "Even though the change looks tiny, the skill writes a short spec pinning the behavior and its why, and enumerates acceptance criteria with the boundary cases that the one-line phrasing hides: exactly zero vs a tiny non-zero amount, negative totals/credits, a null/absent total, and currency-formatting in non-USD locales — tagging any unknowns [NEEDS CLARIFICATION]. It states the zero-total behavior is pinned by a test that fails first and ties the commit to the AC, demonstrating that 'tiny diff' is exactly where unspecified edge cases bite.",
+      "files": []
+    }
+  ]
+}

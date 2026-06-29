@@ -1,0 +1,188 @@
+{
+  "skill_name": "writing-rules",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when defining the standards a project or agent should follow, or whenever the same correction keeps getting repeated by hand \u2014 even when no one mentions writing rules or conventions. It distills repeated, vague guidance into concrete, enforceable conventions written once and pointed at a tool-level lock rather than restated as per-prompt prose; for building the hook and CI lock that actually blocks on a violation, use deterministic-gates.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 13,
+    "failed": 7,
+    "pass_rate": 0.65
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 3,
+    "pass_rate": 0.3
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 13,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 463.0,
+  "results": [
+    {
+      "query": "our team rule just says 'follow best practices' and nobody knows what it means \u2014 help me write it concretely",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "I keep correcting the agent to use specific types instead of any \u2014 turn that into a real convention instead of repeating it every prompt",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "write our coding conventions so they're positive and concrete, with the alternative spelled out, not just a list of don'ts",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we repeat the same instructions in every prompt; how do I codify them once so I stop pasting them?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "draft the CONVENTIONS.md rules for naming, error handling, and imports \u2014 concrete and enforceable",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "how should I phrase our rules so the linter can actually enforce them rather than relying on a reminder?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "our style guide is a vague wiki page; rewrite the rules to be specific and checkable",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "define the standards for how the agent writes code here, and make the linter the lock",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i want a rule about not using console.log in production code \u2014 write it positively with what to do instead",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "stop me from repeating 'prefer composition over inheritance' in every task \u2014 make it a codified rule",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the five layers of context files and decide where the rules file lives",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "turn these rules into a hook and CI check that blocks the merge when violated",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "what should be on our Definition of Done before we open a PR?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the agent broke on our staging deploy quirk again \u2014 record that correction so it rereads it next session",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and acceptance criteria for this feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "choose between two designs for the caching layer",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "this is a huge task \u2014 break it into clean session slices",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our long runs are too expensive \u2014 cut the token cost",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review this PR for correctness across the five axes",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "delegate the heavy file reading to a subagent and summarize",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

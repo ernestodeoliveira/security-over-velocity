@@ -1,0 +1,188 @@
+{
+  "skill_name": "skill-authoring",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when writing a new skill or improving an existing one, generating a skill package, or even when the request is just 'document this process' and nobody says the word skill. Creates, reviews, and packages SKILL.md files grounded in current cited sources and built to trigger on the right intent.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 14,
+    "failed": 6,
+    "pass_rate": 0.7
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 4,
+    "pass_rate": 0.4
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 13,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 458.9,
+  "results": [
+    {
+      "query": "i keep re-explaining our deployment steps to the agent every session \u2014 can we turn it into a skill?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "write a SKILL.md for generating our release notes from merged PRs",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "my skill never triggers when it should, help me fix the description",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "improve this skill \u2014 the body is 800 lines and it loads slowly",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "document our incident runbook as a reusable skill the agent can load",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "create a skill that enforces our PR checklist before merge",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the description for my pdf-extract skill fires on the wrong prompts, can you optimize it?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "package this prompt i keep pasting into a proper skill with frontmatter",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "review my new skill before i publish it \u2014 is the frontmatter and trigger right?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we have a repeatable data-cleaning workflow, turn it into a skill",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write API documentation for the payments module",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review this PR's code for bugs before i merge",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this third-party skill folder safe to install into my agent?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "do a security review of this change against the OWASP top 10",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write a README for the repo",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "create a new React component for the analytics dashboard",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "explain conceptually how progressive disclosure works for LLM context windows",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write a unit test for this date-parsing function",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design two architectures for the data export feature and pick one",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "help me write a blog post about agent skills",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "standard-change-prompt",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm about to hand PROJ-412 to a subagent: add rate limiting to the public POST /api/contact endpoint, 5 requests per minute per IP, return 429 when exceeded. The handler is in src/api/contact.ts and we already use the existing redis client in src/lib/redis.ts. Can you write the brief I send it instead of me just pasting that sentence?",
+      "expected_output": "A self-contained delegation brief built from assets/standard-prompt.md, not the raw sentence. It has TASK header (PROJ-412), a one-sentence OBJECTIVE, CONTEXT naming the module and an example file/pattern, numbered REQUIREMENTS (5/min/IP, 429 on exceed), a FILES table (src/api/contact.ts in scope; redis client reused not modified; everything else out of scope), positive CONSTRAINTS (use the existing redis client rather than add a package; follow project conventions), EDGE CASES (first request, exactly-at-limit, missing/empty IP, redis unavailable), an UNCERTAINTY clause licensing 'ask, don't guess', verifiable ACCEPTANCE CRITERIA including tests green and lint/types clean, a VERIFICATION step (failing test first, named test command, show evidence), and an OUTPUT + stop condition.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Delegating to an executor: migrate the user-settings page from the old useFetch hook to our new useQuery wrapper. It's components/settings/UserSettings.tsx and the canonical example of the new pattern is components/profile/ProfileCard.tsx. Don't touch the styling. Turn this into a proper brief.",
+      "expected_output": "A delegation brief that names ProfileCard.tsx as the pattern-to-follow in CONTEXT, lists numbered REQUIREMENTS for the hook swap, a FILES table with UserSettings.tsx in scope and styling explicitly out of scope, CONSTRAINTS rendered positively (the negative 'don't touch styling' becomes 'styling stays exactly as-is; change only the data-fetching layer'), EDGE CASES (loading, error, empty-settings states), the UNCERTAINTY clause, verifiable ACCEPTANCE CRITERIA plus tests/lint/types, a VERIFICATION step, and a defined OUTPUT and stop condition.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "This is tiny so I'll just message my agent 'fix the typo in the welcome email subject line.' That's enough, right?",
+      "expected_output": "Pushes back on the one-liner even though the task is small, then produces the full brief: OBJECTIVE, CONTEXT (which template file, which copy is canonical), the exact REQUIRED text change, a FILES table fencing off everything but the subject string, CONSTRAINTS (touch only the subject line, body/links stay as-is), EDGE CASES (localized variants, the subject used in multiple templates), an UNCERTAINTY clause (if the corrected wording is ambiguous, ask), ACCEPTANCE CRITERIA, and a VERIFICATION step with a stop condition. Demonstrates that 'too simple to brief' is the trap the skill exists to break.",
+      "files": []
+    }
+  ]
+}

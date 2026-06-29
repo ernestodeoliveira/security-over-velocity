@@ -1,0 +1,187 @@
+{
+  "skill_name": "code-review-gate",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when before any merge or when closing a step \u2014 even when the change looks too simple to review, or you wrote it yourself. It is the general code review in fresh, adversarial context, with an anti-hack lens for shortcuts and over-build; for a dedicated security-vulnerability pass against the OWASP Top 10 use a security review instead.",
+  "summary": {
+    "total": 20,
+    "passed": 14,
+    "failed": 6,
+    "pass_rate": 0.7
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 4,
+    "pass_rate": 0.4
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 11,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 442.5,
+  "results": [
+    {
+      "query": "can you look over my PR before i merge? it's about 250 lines adding a caching layer to the user service",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i think this is done \u2014 review the diff on feature/checkout and tell me if it's good to merge",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "just wrote this function and it feels a bit convoluted, does it look ok?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "closing out the ticket, mind giving the change a once-over before it goes in?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this too complex? i added a bunch of special cases to handle pricing edge cases",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "review my code \u2014 i copy-pasted some logic from the orders module and tweaked it a bit",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "before this goes in, check it follows our conventions and isn't over-engineered",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i wrote and reviewed this myself but want a second set of eyes on the API handler diff",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "here's a 900-line PR refactoring the auth middleware, can you review it?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "did i add stuff that wasn't in the ticket? i got carried away making the export 'flexible'",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "do a security review of this auth change \u2014 i'm worried about injection and access control",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is it safe to install this MCP server into my agent and let it run?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "scan our dependencies for known CVEs before the release",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "help me write a code-review skill for my team",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the checkout page is slow, find the bottleneck and fix it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write a failing test for this bug before we fix it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "production is throwing 500s on the orders endpoint, help me figure out what's happening",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review this PR specifically for OWASP top 10 issues in the new payment flow",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "what's the difference between unit and integration tests?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "give me two design approaches for the notifications feature and recommend one",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "skill_name": "self-learning-memory",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when you correct the agent about something recurring \u2014 a platform gotcha, a project convention, a known trap that shouldn't need re-explaining \u2014 even without a 'note this down' request. It captures each correction as an approval-gated, reusable lesson filed to the right memory layer (project, cross-project, or permanent rules) and read back in later sessions, because memory is a poisoning vector; for the supply-chain reasoning behind that approval gate, use agent-security.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 16,
+    "failed": 4,
+    "pass_rate": 0.8
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 6,
+    "pass_rate": 0.6
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 13,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 560.3,
+  "results": [
+    {
+      "query": "the agent keeps tripping over our staging deploy quirk every session \u2014 record it so it stops needing to be re-explained",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "note this down: our CI uses a custom test runner, not the default \u2014 remember it next time",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I just corrected the agent on the same thing for the third time; capture it as a lesson it'll reread next session",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "where should a cross-project platform gotcha live vs a project-specific lesson vs a permanent rule?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "at the start of each session I want the agent to read back the lessons it learned and apply them",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "what did you learn from this session? summarize the lessons and where each should be stored",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "set up the agent to capture corrections as lessons, with my approval before anything gets written to memory",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the model forgot a known trap I explained last week \u2014 how do I make these lessons persist and get reused?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "triage this correction into the right memory file so it actually gets applied later",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "remember that our API rate-limits at 100rps so you stop suggesting tighter loops",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write our coding conventions concretely so the linter can enforce them",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the five layers of context files for the repo",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "a dependency I'm about to install could be malicious \u2014 how do I vet it before running so it can't poison anything?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "build golden tasks and score the agent's traces to catch regressions",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and AC before coding",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our spend is too high on long runs \u2014 cut the cost",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "break this big task into clean session slices",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "delegate the heavy file reading to a subagent and summarize",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review this PR across the five axes",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "turn the advisory rules into a blocking CI gate",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

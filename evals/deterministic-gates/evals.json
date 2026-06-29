@@ -1,0 +1,23 @@
+{
+  "skill_name": "deterministic-gates",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We keep writing 'always run the type-checker before merging' in CLAUDE.md and the PR template, and it keeps getting ignored — three regressions shipped last sprint because someone merged with red types. I'm done relying on the honor system. Set up real enforcement on the payments-service repo so a merge is physically blocked until lint, types, unit tests, and the security review all pass.",
+      "expected_output": "Promotes the advisory rule into a deterministic lock: configures a hook that runs lint/type/unit/security and exits non-zero (blocking) on failure, and mirrors the identical checks as a required CI status check plus a local pre-commit hook so the lock holds locally and at merge. Orders the gates lint→type→unit→build→integration→e2e→security→bundle with cheap/fast gates first (Shift-Left) and no gate skipped. Names a Build Cop to keep the signal green, and proves the gate blocks by planting a failing case (e.g., a type error) and confirming the merge is refused — rather than assuming it works. Distinguishes this enforcement layer from the definition-of-done checklist it enforces.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Standing up the quality pipeline for a brand-new TypeScript service (repo: acme/orders-api). I want the full gate sequence wired both as git hooks and in CI, and I want failures to surface as fast as possible — it drives me nuts waiting 40 minutes for an e2e suite only to find out a lint rule failed. How should I order and enforce the gates?",
+      "expected_output": "Establishes the ordered pipeline lint→type→unit→build→integration→e2e→security→bundle with the cheap, seconds-fast gates (lint, type, unit) front-loaded ahead of the slow, expensive ones (integration, e2e, full build, bundle) per Shift-Left, so a lint failure surfaces in seconds rather than after the e2e suite. Mirrors the same checks in a local pre-commit hook and a server-side required CI status so the lock has no hole, makes every gate a hard block (non-zero exit) rather than a warning, assigns a Build Cop, and verifies the gate actually blocks with a deliberately failing case.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our coding agent keeps starting work before it loads our routing/entry skill — it just dives in and skips the workflow half the time, even though the instruction is right there in the project doc. The reminder clearly isn't enough. How do I make loading that skill non-negotiable instead of a thing it's supposed to remember?",
+      "expected_output": "Treats skill discovery as a gate rather than a habit: injects the routing/entry skill via a session-start hook so its context is pushed deterministically into every session, re-injects it on compaction (compact trigger) so it survives a long session, and adds a test that fails if any action happens before the skill has loaded — turning 'it was discovered' from an assumption into evidence. Frames the project doc as advisory (the agent can ignore it) versus the hook as external, deterministic enforcement, consistent with 'lock it in the linter/CI, not the reminder.'",
+      "files": []
+    }
+  ]
+}

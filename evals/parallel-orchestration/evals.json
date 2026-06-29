@@ -1,0 +1,23 @@
+{
+  "skill_name": "parallel-orchestration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to map every place we call the old auth() helper across a ~4000-file monorepo and summarize the call patterns. Doing it file by file is taking forever — what's the right way to run this?",
+      "expected_output": "Confirms the work is independent (per-area sweeps share no state), decomposes into roughly balanced self-contained briefs (objective/output-format/scope each), issues all the worker calls together in one turn so they overlap, then synthesizes once into a single artifact. Keeps the topology flat (one level). Notes parallelism buys latency not cost, and that wall-clock tends toward the slowest brief, not the sum.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Generate five different approaches to redesigning our caching layer, have each one critiqued, and recommend the best — I want them explored in parallel, not one after another.",
+      "expected_output": "Chooses a debating/team topology because cross-critique demonstrably adds value here, while still synthesizing once into a single recommendation. Flags that debate costs more than isolated map/reduce and that extra rounds don't reliably help, so it's justified only because the hypotheses are worth arguing out. Issues the generation/critique work concurrently and reconciles in one pass.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We have 12 independent microservice repos that all need the same structured-logging audit. Can you do them all at once instead of going one by one?",
+      "expected_output": "Verifies independence (disjoint repos, no shared mutable state), fans out one bounded brief per repo issued together, and synthesizes a single combined report with an aggregation fit for the task. Right-sizes the fan-out (not over-decomposed), notes resource/rate-limit contention as a caveat, and stays flat (no nested sub-agents). If any repos turn out to share state, those are handled in series.",
+      "files": []
+    }
+  ]
+}

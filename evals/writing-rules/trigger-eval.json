@@ -1,0 +1,22 @@
+[
+  {"query": "our team rule just says 'follow best practices' and nobody knows what it means — help me write it concretely", "should_trigger": true},
+  {"query": "I keep correcting the agent to use specific types instead of any — turn that into a real convention instead of repeating it every prompt", "should_trigger": true},
+  {"query": "write our coding conventions so they're positive and concrete, with the alternative spelled out, not just a list of don'ts", "should_trigger": true},
+  {"query": "we repeat the same instructions in every prompt; how do I codify them once so I stop pasting them?", "should_trigger": true},
+  {"query": "draft the CONVENTIONS.md rules for naming, error handling, and imports — concrete and enforceable", "should_trigger": true},
+  {"query": "how should I phrase our rules so the linter can actually enforce them rather than relying on a reminder?", "should_trigger": true},
+  {"query": "our style guide is a vague wiki page; rewrite the rules to be specific and checkable", "should_trigger": true},
+  {"query": "define the standards for how the agent writes code here, and make the linter the lock", "should_trigger": true},
+  {"query": "i want a rule about not using console.log in production code — write it positively with what to do instead", "should_trigger": true},
+  {"query": "stop me from repeating 'prefer composition over inheritance' in every task — make it a codified rule", "should_trigger": true},
+  {"query": "set up the five layers of context files and decide where the rules file lives", "should_trigger": false},
+  {"query": "turn these rules into a hook and CI check that blocks the merge when violated", "should_trigger": false},
+  {"query": "what should be on our Definition of Done before we open a PR?", "should_trigger": false},
+  {"query": "the agent broke on our staging deploy quirk again — record that correction so it rereads it next session", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for this feature", "should_trigger": false},
+  {"query": "choose between two designs for the caching layer", "should_trigger": false},
+  {"query": "this is a huge task — break it into clean session slices", "should_trigger": false},
+  {"query": "our long runs are too expensive — cut the token cost", "should_trigger": false},
+  {"query": "review this PR for correctness across the five axes", "should_trigger": false},
+  {"query": "delegate the heavy file reading to a subagent and summarize", "should_trigger": false}
+]

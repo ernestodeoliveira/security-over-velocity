@@ -1,0 +1,23 @@
+{
+  "skill_name": "git-workflow-and-versioning",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I implemented OAuth login and also refactored the session store, all in my working tree. Help me commit this and write the message.",
+      "expected_output": "Does not put both changes in one commit. Splits the work into atomic commits — the refactor separate from the feature — so each is independently revertible and bisectable. Writes Conventional Commits messages (e.g. `refactor(session): …` and `feat(auth): add OAuth login`) whose bodies explain the why and note what was intentionally not touched, rather than restating the diff. If the auth change altered a public contract, flags the breaking change with `!` / `BREAKING CHANGE:`.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Something broke between v2.1.0 and v2.3.0 — the checkout total is wrong now but it was fine in 2.1. I can't tell which of the ~200 commits did it. Find it.",
+      "expected_output": "Uses git bisect (binary search) between the known-good v2.1.0 and known-bad v2.3.0 to isolate the introducing commit in ~log2(N) steps, rather than reading through the commits manually. Suggests a concrete good/bad test to automate the bisect where possible, and identifies the exact culprit commit. May hand off to systematic-debugging for the root-cause fix once the commit is found.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We're cutting a release. This cycle we added a new optional API field and fixed two bugs, nothing breaking. What version number should it be and how should I tag it?",
+      "expected_output": "Applies Semantic Versioning: a backward-compatible feature addition plus bug fixes means a MINOR bump (e.g. 2.4.0 from 2.3.x), not MAJOR (no breaking change) and not just PATCH (a feature was added). Recommends tagging with the semver tag, and ties the reasoning to the Conventional Commits history (feat→MINOR, fix→PATCH, no BREAKING CHANGE→no MAJOR). Confirms there is genuinely no breaking change before settling on MINOR.",
+      "files": []
+    }
+  ]
+}

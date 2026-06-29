@@ -1,0 +1,23 @@
+{
+  "skill_name": "scheduled-autonomous-agents",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I can only sit in front of one agent session at a time and it's the bottleneck. I want to run a fleet of them unattended, including some recurring jobs I keep forgetting to start. How do I do this safely?",
+      "expected_output": "Takes the human off the per-step path: one dashboard with a card per in-flight run (task/elapsed/spend), runs fired by schedule/issue/webhook (with the trigger treated as untrusted input — authenticated, scoped, validated), spend attributed per project/model/session with a hard per-session budget cap, each run isolated (disposable, network-restricted) with a timeout + max-action ceiling and a kill switch, default-deny egress with a destination allowlist + redaction, and a narrow real escalation for judgment calls. References agent-security (isolation/egress), cost-dials (the spend dials), and workflow-evals (the complementary quality axis).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We're letting an agent run on a schedule against production data overnight. I'm worried about it leaking customer data or running up a huge bill. What guardrails do I need?",
+      "expected_output": "For egress: default-deny outbound through a chokepoint, destination allowlist, redaction before anything leaves (no allowed destination an open relay, no raw pre-redaction payload logged downstream) — the least-disclosure rule applied with no human in the loop. For cost: per-session/project budget caps plus a hard timeout and max-action ceiling to prevent the unattended-loop denial-of-wallet failure, with spend observable in flight. Plus isolation (disposable, network-restricted) and a kill switch with revocable, least-privilege credentials. Names the risks (sensitive-information disclosure / unbounded consumption / rogue agents) and defers the codes to agent-security's threat list.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Can't I just put one spend cap on the account and let the agents loose?",
+      "expected_output": "Pushes back: a single global cap lets one runaway exhaust the shared budget with no attribution or isolation until the bill arrives. Argues for per-project/model/session attribution and caps (the cost analogue of a sandbox, set before the run), in-flight per-session spend on the dashboard (not aggregate-only), plus a timeout/max-action guard and kill switch. Also flags trusting triggers, weak (plain-container) isolation, and egress gaps as the other failure modes.",
+      "files": []
+    }
+  ]
+}

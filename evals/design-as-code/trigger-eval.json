@@ -1,0 +1,22 @@
+[
+  {"query": "i'm building our marketing site and want it genuinely on-brand and consistent, not the usual generic ai look with the gradient hero", "should_trigger": true},
+  {"query": "set up our design tokens as the single source of truth and gate the PR so off-brand stuff can't merge", "should_trigger": true},
+  {"query": "the agent keeps shipping purple-gradient hero sections and identical rounded cards — how do i pin our actual brand so it stops", "should_trigger": true},
+  {"query": "make sure the new dashboard meets accessibility — what contrast ratio and target size do i need for AA", "should_trigger": true},
+  {"query": "i want a brand contract with banned words and voice/tone that the agent follows whenever it generates UI", "should_trigger": true},
+  {"query": "we're generating a slide deck and the docs site and they need to match our identity — how do i keep it all consistent", "should_trigger": true},
+  {"query": "this feature's UI state is getting prop-drilled everywhere — how should i manage it", "should_trigger": true},
+  {"query": "add a banned-word lint and a design-token diff check to every frontend PR", "should_trigger": true},
+  {"query": "build the settings page but it has to follow our design system and pass a11y at the AA level", "should_trigger": true},
+  {"query": "our app's visual identity drifts every PR — how do i make design enforceable like code", "should_trigger": true},
+  {"query": "build me a quick internal dashboard to show our metrics, doesn't matter how it looks", "should_trigger": false},
+  {"query": "review the diff for security vulnerabilities before merge", "should_trigger": false},
+  {"query": "set up the CI lock that blocks merges on any failing check", "should_trigger": false},
+  {"query": "design the database schema for the orders table", "should_trigger": false},
+  {"query": "the product page renders slowly, improve the largest-contentful-paint", "should_trigger": false},
+  {"query": "write the acceptance criteria for the signup story", "should_trigger": false},
+  {"query": "decide between two front-end architectures for the editor", "should_trigger": false},
+  {"query": "verify the checkout flow end to end before shipping", "should_trigger": false},
+  {"query": "design the public REST API contract for partners", "should_trigger": false},
+  {"query": "split the UI build work across several parallel agents", "should_trigger": false}
+]

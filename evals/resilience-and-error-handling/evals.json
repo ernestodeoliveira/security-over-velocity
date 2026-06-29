@@ -1,0 +1,23 @@
+{
+  "skill_name": "resilience-and-error-handling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our checkout calls a third-party shipping API. Sometimes it's slow or down and the whole request just hangs and then 500s. Make this robust.",
+      "expected_output": "Handles the unhappy path on purpose: puts an explicit connect+read timeout on the shipping call so a stuck dependency can't hang the request; retries only if the call is idempotent, with exponential backoff and jitter, bounded by a per-request cap and a retry budget; isolates the dependency with a circuit breaker (fail fast when it's down) and a bulkhead so it can't exhaust the shared pool; and degrades gracefully (a fallback/queued action or a clear, actionable message) instead of a blank 500. Treats example numbers (timeout percentile, breaker threshold) as tunables.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We have a POST /charge endpoint that charges a card. If the client retries on a timeout it double-charges. Fix it.",
+      "expected_output": "Recognizes that a timeout doesn't prove the side effect didn't happen, so the charge isn't safe to blindly retry. Introduces an idempotency key: the client sends a unique key per logical charge, the server detects a retry of the same key and replays the stored result instead of charging again. Pairs this with bounded retry + backoff/jitter on the client. Notes that the idempotency-key header is a de-facto convention, not a ratified standard. Avoids simply disabling retries (which loses resilience) or retrying blindly (which double-charges).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "When Redis is down our entire product page errors out. That feels wrong — the cache going away shouldn't take the whole page with it.",
+      "expected_output": "Adds graceful degradation: on a Redis failure, fall back to the source of truth (or serve stale/default data) and keep the page usable rather than failing the whole experience. Wraps the Redis dependency with a timeout and a circuit breaker so a Redis outage fails fast instead of hanging every request, and isolates it (bulkhead) so it can't starve other work. Ensures the user sees a usable page (or an actionable message), not a blank error. Calls out that an open breaker must return a fallback, not just an error.",
+      "files": []
+    }
+  ]
+}

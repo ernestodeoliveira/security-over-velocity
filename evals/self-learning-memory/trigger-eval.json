@@ -1,0 +1,22 @@
+[
+  {"query": "the agent keeps tripping over our staging deploy quirk every session — record it so it stops needing to be re-explained", "should_trigger": true},
+  {"query": "note this down: our CI uses a custom test runner, not the default — remember it next time", "should_trigger": true},
+  {"query": "I just corrected the agent on the same thing for the third time; capture it as a lesson it'll reread next session", "should_trigger": true},
+  {"query": "where should a cross-project platform gotcha live vs a project-specific lesson vs a permanent rule?", "should_trigger": true},
+  {"query": "at the start of each session I want the agent to read back the lessons it learned and apply them", "should_trigger": true},
+  {"query": "what did you learn from this session? summarize the lessons and where each should be stored", "should_trigger": true},
+  {"query": "set up the agent to capture corrections as lessons, with my approval before anything gets written to memory", "should_trigger": true},
+  {"query": "the model forgot a known trap I explained last week — how do I make these lessons persist and get reused?", "should_trigger": true},
+  {"query": "triage this correction into the right memory file so it actually gets applied later", "should_trigger": true},
+  {"query": "remember that our API rate-limits at 100rps so you stop suggesting tighter loops", "should_trigger": true},
+  {"query": "write our coding conventions concretely so the linter can enforce them", "should_trigger": false},
+  {"query": "set up the five layers of context files for the repo", "should_trigger": false},
+  {"query": "a dependency I'm about to install could be malicious — how do I vet it before running so it can't poison anything?", "should_trigger": false},
+  {"query": "build golden tasks and score the agent's traces to catch regressions", "should_trigger": false},
+  {"query": "write the spec and AC before coding", "should_trigger": false},
+  {"query": "our spend is too high on long runs — cut the cost", "should_trigger": false},
+  {"query": "break this big task into clean session slices", "should_trigger": false},
+  {"query": "delegate the heavy file reading to a subagent and summarize", "should_trigger": false},
+  {"query": "review this PR across the five axes", "should_trigger": false},
+  {"query": "turn the advisory rules into a blocking CI gate", "should_trigger": false}
+]

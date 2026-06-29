@@ -1,0 +1,23 @@
+{
+  "skill_name": "definition-of-done",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I think DASH-412 is finished — the new export endpoint works locally. Can you open the PR on feature/csv-export?",
+      "expected_output": "Stops before generating the PR and runs the full Definition of Done at the PR/step boundary: verifies code review and security review are clean of Critical/Important, the test suite is green (including the test that first failed), every acceptance criterion for DASH-412 is met, lint and type-check are clean; applies the conditional items (ADR if a decision was made, observability since the endpoint runs in production, reversible/handled failure paths); confirms no silent shortcut (any trade-off is an ADR or tracked debt with owner + removal trigger). Only after every applicable item is checked does it generate the PR.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We keep forgetting bits before merging — sometimes no tests, sometimes the migration isn't reversible. Where should our Definition of Done actually live so the agent stops skipping it?",
+      "expected_output": "Recommends placing the DoD checklist in the always-loaded agent rules file (e.g., CLAUDE.md/AGENTS.md) rather than an on-demand doc, and backing it with the deterministic gates so it is enforced not merely remembered; points to the reusable assets/dod-checklist.md to copy in, and notes that [[deterministic-gates]] turns the checklist into the enforced lock.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Should I run our done-checklist on every commit? I'm in the middle of a TDD cycle and just committed a failing test.",
+      "expected_output": "Clarifies that the Definition of Done is a PR/step exit gate, not a per-commit gate: commits stay atomic, including the TDD red commit, so the failing-test commit is fine and should not be blocked. The full DoD applies at the boundary when the step is declared done or the PR is opened.",
+      "files": []
+    }
+  ]
+}

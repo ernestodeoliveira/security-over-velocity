@@ -1,0 +1,22 @@
+[
+  {"query": "we just decided to move from the monolith to event-driven, capture the decision and why we rejected the alternatives", "should_trigger": true},
+  {"query": "i'm going with postgres over the document store for this service, write up the reasoning so it sticks", "should_trigger": true},
+  {"query": "we're reversing last year's call to use server-side rendering — record it properly without losing the old context", "should_trigger": true},
+  {"query": "write up why we picked the queue-based approach over polling, with the tradeoffs we actually weighed", "should_trigger": true},
+  {"query": "the team keeps re-litigating the same architecture choices every quarter, let's start capturing decisions", "should_trigger": true},
+  {"query": "document the decision to adopt the new auth provider and what we gave up by doing it", "should_trigger": true},
+  {"query": "i changed my mind on the sharding strategy — supersede the old decision and link the new one", "should_trigger": true},
+  {"query": "we settled on grpc for internal services, note down why and the options we considered", "should_trigger": true},
+  {"query": "record the architectural decision behind splitting billing out into its own service", "should_trigger": true},
+  {"query": "future me is going to wonder why we built this weird retry design — write down the forces that drove it", "should_trigger": true},
+  {"query": "write the spec and acceptance criteria for the notifications feature", "should_trigger": false},
+  {"query": "give me two design approaches for the caching layer with tradeoffs and recommend one", "should_trigger": false},
+  {"query": "update the README with the new local setup steps", "should_trigger": false},
+  {"query": "review my PR before it merges", "should_trigger": false},
+  {"query": "implement the new payments endpoint", "should_trigger": false},
+  {"query": "design the api contract for the v2 users endpoint", "should_trigger": false},
+  {"query": "find why the nightly job keeps failing", "should_trigger": false},
+  {"query": "write a conventional commit message for this auth change", "should_trigger": false},
+  {"query": "simplify this tangled config-loading module", "should_trigger": false},
+  {"query": "add docstring comments to this confusing function so people understand it", "should_trigger": false}
+]

@@ -1,0 +1,188 @@
+{
+  "skill_name": "deterministic-gates",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when something must be absolute rather than merely advised in prose \u2014 when setting up the quality pipeline, or when 'advisory' rules keep getting ignored, even without a request to 'automate the gates'. It turns prose rules into a real lock via hooks and CI that block work until the ordered gate pipeline passes; for the checklist those gates enforce, use definition-of-done.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 13,
+    "failed": 7,
+    "pass_rate": 0.65
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 3,
+    "pass_rate": 0.3
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 13,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 335.6,
+  "results": [
+    {
+      "query": "We've written 'never merge with failing types' in three different docs and it still keeps happening \u2014 I want this to be physically impossible to skip, not just written down somewhere.",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "set up the quality pipeline for our new service so lint, types, unit tests, and the security pass all have to be green before anything can merge",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our advisory coding rules in CLAUDE.md keep getting ignored by the agent \u2014 how do I actually enforce them instead of just reminding it?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i hate waiting 40 min for e2e to find out a lint rule failed. can we order the ci checks so the cheap fast ones fail first?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "We have a pre-commit hook locally but people bypass it with --no-verify and merge broken stuff anyway. How do I close that hole?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "make a hook that blocks the commit if the security review or tests fail, and mirror the same checks in CI so there's no way around it",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the build's been red on main for two days and everyone just keeps merging on top of it \u2014 what's the right way to stop this from being optional?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our agent dives into work before loading the routing skill half the time. i want loading it forced by a session-start hook every time, not something it's supposed to remember",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the team's style guide is just a wiki page nobody follows. how do I turn the rules that actually matter into something the pipeline enforces automatically?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "I want lint, type, unit, build, integration, e2e, security and bundle-size all wired as ordered gates that block a merge until they pass",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "what should go on our Definition of Done checklist for a story before we call it complete?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "help me write the team's coding conventions doc \u2014 naming, file layout, when to prefer composition over inheritance",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "do a code review of this pull request and flag correctness and architecture issues across the diff",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "run a security review of the pending changes for OWASP Top 10 vulnerabilities like injection and broken access control",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I got code review feedback I think is wrong \u2014 how should I push back on it without just performatively agreeing?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the e2e suite is flaky and times out intermittently \u2014 help me debug why the tests are failing nondeterministically",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the unit tests first for this new pricing function before I implement it, TDD style",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "help me decide between two architectures for the notification service \u2014 queue-based fan-out vs synchronous calls",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "draft the acceptance criteria and the definition of ready for this discovery ticket before we start",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our CI is slow \u2014 can you speed up the actual test execution by parallelizing the suite and caching dependencies?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

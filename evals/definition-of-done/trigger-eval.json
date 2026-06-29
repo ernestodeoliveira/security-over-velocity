@@ -1,0 +1,22 @@
+[
+  {"query": "i think DASH-412 is done, the export endpoint works locally — go ahead and open the PR on feature/csv-export", "should_trigger": true},
+  {"query": "this step feels finished, what do i need to check before i raise the pull request?", "should_trigger": true},
+  {"query": "before i merge, run our definition of done over this change and tell me what's still missing", "should_trigger": true},
+  {"query": "it looks already done to me but double-check it meets our exit criteria before the PR", "should_trigger": true},
+  {"query": "marking the ticket complete — is everything in place to call this done? tests, review, docs?", "should_trigger": true},
+  {"query": "where should our done checklist live so the agent stops forgetting it before merging?", "should_trigger": true},
+  {"query": "should i run the full done checklist on every commit, or just before the PR?", "should_trigger": true},
+  {"query": "wrapping up the auth refactor, walk the exit gate with me before i open the pull request", "should_trigger": true},
+  {"query": "i'm about to declare this step complete — confirm acceptance criteria are met and nothing's been skipped under time pressure", "should_trigger": true},
+  {"query": "is this ready to ship? quick gut check across review, tests, lint, types, observability before i merge", "should_trigger": true},
+  {"query": "set up a CI workflow and git hooks that block the merge if lint or tests fail", "should_trigger": false},
+  {"query": "automate our done checklist as an enforced lock so a PR physically can't merge with red checks", "should_trigger": false},
+  {"query": "is this user story ready to start? help me write the definition of ready and the entry criteria", "should_trigger": false},
+  {"query": "groom this backlog item — what does it need before we pull it into the sprint?", "should_trigger": false},
+  {"query": "do a fresh code review of this 250-line diff and flag correctness and architecture issues", "should_trigger": false},
+  {"query": "run a security review of the new payment flow for OWASP top 10 issues", "should_trigger": false},
+  {"query": "write a failing test that reproduces the bug before we fix it", "should_trigger": false},
+  {"query": "production is throwing 500s on the orders endpoint, help me debug what's going on", "should_trigger": false},
+  {"query": "give me two design approaches for the notifications service and recommend one", "should_trigger": false},
+  {"query": "write an ADR documenting why we chose expand-contract for this migration", "should_trigger": false}
+]

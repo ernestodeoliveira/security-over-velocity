@@ -1,0 +1,22 @@
+[
+  {"query": "i'm the bottleneck — i can only babysit one agent session at a time. how do i run a fleet of them unattended", "should_trigger": true},
+  {"query": "set up a nightly agent that sweeps the repo and files issues without me having to start it", "should_trigger": true},
+  {"query": "i want an agent to fire automatically whenever a new issue is opened, but safely", "should_trigger": true},
+  {"query": "we want agents triggered on a schedule and on webhooks, each isolated and within a budget", "should_trigger": true},
+  {"query": "how do i watch spend per project/model/session across my running agents and cap a runaway before it bleeds money", "should_trigger": true},
+  {"query": "run autonomous agents overnight but make sure they can't leak data or blow the budget", "should_trigger": true},
+  {"query": "i want one dashboard showing every in-flight agent run — what it's doing and what it's spending", "should_trigger": true},
+  {"query": "recurring cleanup keeps not happening because i forget to kick it off — automate the whole thing", "should_trigger": true},
+  {"query": "set budgets and a kill switch for our unattended agent runs", "should_trigger": true},
+  {"query": "i want the agent to run on its own and only ping me when it actually needs a judgment call", "should_trigger": true},
+  {"query": "i found an MCP server on github — is it safe to run before i wire it in", "should_trigger": false},
+  {"query": "this single session is getting expensive, how do i cut the spend without losing quality", "should_trigger": false},
+  {"query": "measure whether my agent's output quality regressed after the prompt change", "should_trigger": false},
+  {"query": "fan out independent work across several agents right now in this session", "should_trigger": false},
+  {"query": "wire the agent up to our database and Slack so it can act on them", "should_trigger": false},
+  {"query": "set up isolated git worktrees so my parallel agents don't collide", "should_trigger": false},
+  {"query": "review this PR for security before i merge", "should_trigger": false},
+  {"query": "vet this dependency's supply chain before adding it", "should_trigger": false},
+  {"query": "set up CI that blocks merges when tests fail", "should_trigger": false},
+  {"query": "add a plain cron job to back up the database every night", "should_trigger": false}
+]

@@ -1,0 +1,22 @@
+[
+  {"query": "set up the context files for our new repo so the agent actually knows our architecture, product goals, and conventions instead of guessing", "should_trigger": true},
+  {"query": "the agent keeps forgetting our project conventions halfway through a session — how should I structure the files it always loads?", "should_trigger": true},
+  {"query": "where should the PRD, the architecture doc, the ADRs, and the coding conventions actually live so the agent picks them up?", "should_trigger": true},
+  {"query": "I want our Definition of Done to be in the always-loaded rules file, not buried in a wiki the agent never reads", "should_trigger": true},
+  {"query": "our CLAUDE.md has grown to 600 lines and the agent ignores half of it — help me organize the project context properly", "should_trigger": true},
+  {"query": "bootstrap the five layers of context for this codebase — rules, product, architecture, execution, quality", "should_trigger": true},
+  {"query": "what belongs in AGENTS.md vs a constitution file vs the architecture docs?", "should_trigger": true},
+  {"query": "we're starting a greenfield service and i want the agent's context and rules laid out from day one", "should_trigger": true},
+  {"query": "the model never respects our testing and security conventions — i think they're in the wrong place, can you organize the context files?", "should_trigger": true},
+  {"query": "set up the repo so the quality gates and DoD are part of what the agent always sees, plus the product and architecture context", "should_trigger": true},
+  {"query": "help me word a single lint rule — should it say 'avoid any' or 'use specific types; any is forbidden'?", "should_trigger": false},
+  {"query": "turn our advisory rules into a hook plus CI that actually blocks a merge when they're violated", "should_trigger": false},
+  {"query": "what items should be on our Definition of Done checklist before a PR?", "should_trigger": false},
+  {"query": "the agent made the same mistake again about our deploy quirk — record it so it doesn't repeat next session", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for this new feature before we code", "should_trigger": false},
+  {"query": "help me choose between two architectures for the notifications service", "should_trigger": false},
+  {"query": "do a security review of this diff against the OWASP Top 10", "should_trigger": false},
+  {"query": "our long sessions are getting expensive — how do I cut the token spend?", "should_trigger": false},
+  {"query": "delegate the heavy reading of this huge log to a subagent and just give me the summary", "should_trigger": false},
+  {"query": "review this pull request for correctness and architecture problems", "should_trigger": false}
+]

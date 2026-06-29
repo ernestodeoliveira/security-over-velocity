@@ -1,0 +1,22 @@
+[
+  {"query": "i'm adding a /v2/payments endpoint, help me design the request/response contract so we don't paint ourselves into a corner", "should_trigger": true},
+  {"query": "we're exposing a webhook payload schema to partners — design it so we can evolve it later without breaking them", "should_trigger": true},
+  {"query": "refactor this internal billing module's interface — it's internal but three other teams import it", "should_trigger": true},
+  {"query": "design the public method signatures for our new typescript sdk client", "should_trigger": true},
+  {"query": "we need to change the response shape of /users but a lot of consumers depend on it — how should we version this", "should_trigger": true},
+  {"query": "i'm defining a new event schema for the kafka bus, make it forward-compatible from the start", "should_trigger": true},
+  {"query": "design the error contract for our api gateway — status codes, error body shape, the lot", "should_trigger": true},
+  {"query": "we keep leaking internal db field names into the json responses, help me lock down a clean public contract", "should_trigger": true},
+  {"query": "add a discountCode field to the orders api without breaking existing clients", "should_trigger": true},
+  {"query": "design the plugin interface so third parties can implement it safely against a stable surface", "should_trigger": true},
+  {"query": "the /payments endpoint returns 500 for some requests, find the bug", "should_trigger": false},
+  {"query": "the api is slow under load, optimize the p95 latency", "should_trigger": false},
+  {"query": "implement the /users endpoint we already specced out", "should_trigger": false},
+  {"query": "review the PR that adds the new payments endpoint", "should_trigger": false},
+  {"query": "is this third-party weather api safe to wire into our agent?", "should_trigger": false},
+  {"query": "document why we chose REST over gRPC for this service in an ADR", "should_trigger": false},
+  {"query": "clean up this messy api client code without changing its behavior", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for the payments feature", "should_trigger": false},
+  {"query": "tag the release and bump the version number", "should_trigger": false},
+  {"query": "add a column to the users table safely with no downtime", "should_trigger": false}
+]

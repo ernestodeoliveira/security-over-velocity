@@ -1,0 +1,22 @@
+[
+  {"query": "before merging, can you check this auth change for vulnerabilities? it touches login and password reset", "should_trigger": true},
+  {"query": "we're adding a file upload endpoint, review it for security issues before it ships", "should_trigger": true},
+  {"query": "this PR bumps 12 dependencies — are any of them known-vulnerable?", "should_trigger": true},
+  {"query": "does my new search query have a SQL injection risk? i'm building the where clause from a query param", "should_trigger": true},
+  {"query": "review the diff against the OWASP top 10 before release", "should_trigger": true},
+  {"query": "the change renders user-supplied HTML in the comment feed — is that an XSS problem?", "should_trigger": true},
+  {"query": "we store payment details now; is that data encrypted at rest and in transit the way it should be?", "should_trigger": true},
+  {"query": "run a security pass plus an SCA scan on the release branch before i open the PR", "should_trigger": true},
+  {"query": "new endpoint fetches a user-supplied URL server-side for link previews — SSRF worry?", "should_trigger": true},
+  {"query": "is our API leaking stack traces and internal error detail to clients on failures?", "should_trigger": true},
+  {"query": "can you review my code for readability and naming before merge?", "should_trigger": false},
+  {"query": "is this MCP tool safe to add to my agent and run?", "should_trigger": false},
+  {"query": "could our overnight autonomous agent leak internal data to slack?", "should_trigger": false},
+  {"query": "help me write a security-review skill for the team", "should_trigger": false},
+  {"query": "the orders API is slow under load, can you optimize the hot path?", "should_trigger": false},
+  {"query": "review my change — did i over-engineer this with too many abstractions?", "should_trigger": false},
+  {"query": "explain what cross-site scripting actually is, conceptually", "should_trigger": false},
+  {"query": "vet this skill folder a contractor sent before i install it into my agent", "should_trigger": false},
+  {"query": "design the schema for the audit-log table", "should_trigger": false},
+  {"query": "production incident — payments are failing for everyone right now", "should_trigger": false}
+]

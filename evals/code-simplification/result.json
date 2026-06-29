@@ -1,0 +1,188 @@
+{
+  "skill_name": "code-simplification",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when code has grown tangled or hard to follow, or before stacking new features onto a confusing base \u2014 a 600-line class of nested conditionals, copy-pasted handlers, a junk-drawer utils file, dead flags \u2014 even without an explicit 'refactor' request. It reduces accidental complexity while holding behavior exactly constant: nothing is removed until its reason is understood (Chesterton's Fence), speculative generality is dropped (YAGNI), real duplication and names are cleaned up, and the suite is green before and after as proof the meaning didn't move. For changing what the code does, that's a feature or a fix, not this; for hunting down a defect, that's systematic-debugging.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 16,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 348.6,
+  "results": [
+    {
+      "query": "this OrderProcessor class is 600 lines of nested ifs, untangle it without changing behavior",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "before i add the new discount tier, this pricing module is too confusing to build on \u2014 clean it up first",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "there's a ton of copy-pasted validation across our route handlers, consolidate it safely",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "refactor utils.py, it's grown into a junk drawer of half-used helpers",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the auth middleware has three layers of wrappers that all do almost the same thing, simplify it",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i keep getting lost in this state machine \u2014 make it readable but keep all the tests green",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we have dead feature flags scattered everywhere, can you tidy this up without breaking anything",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "this React component takes a bunch of props nobody passes anymore, trim the surface",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the report builder is hard to follow, streamline the control flow without altering the output",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "make this gnarly regex-heavy parser easier to maintain, behavior stays identical",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "add a new pdf export format to the report builder",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the parser crashes on unicode input, find out why",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review my refactor PR before i merge it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the public api for our new plugin system",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our js bundle is 800KB gzipped, get it down",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write an ADR for why we're dropping the old ingestion pipeline",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "squash these 8 commits and write a proper conventional commit message",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this module even ready to start work on? check the requirements and deps",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i assumed this cache is thread-safe, verify that before i rely on it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "spec out the new billing flow with the edge cases",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

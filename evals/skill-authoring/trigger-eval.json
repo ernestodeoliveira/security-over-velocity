@@ -1,0 +1,22 @@
+[
+  {"query": "i keep re-explaining our deployment steps to the agent every session — can we turn it into a skill?", "should_trigger": true},
+  {"query": "write a SKILL.md for generating our release notes from merged PRs", "should_trigger": true},
+  {"query": "my skill never triggers when it should, help me fix the description", "should_trigger": true},
+  {"query": "improve this skill — the body is 800 lines and it loads slowly", "should_trigger": true},
+  {"query": "document our incident runbook as a reusable skill the agent can load", "should_trigger": true},
+  {"query": "create a skill that enforces our PR checklist before merge", "should_trigger": true},
+  {"query": "the description for my pdf-extract skill fires on the wrong prompts, can you optimize it?", "should_trigger": true},
+  {"query": "package this prompt i keep pasting into a proper skill with frontmatter", "should_trigger": true},
+  {"query": "review my new skill before i publish it — is the frontmatter and trigger right?", "should_trigger": true},
+  {"query": "we have a repeatable data-cleaning workflow, turn it into a skill", "should_trigger": true},
+  {"query": "write API documentation for the payments module", "should_trigger": false},
+  {"query": "review this PR's code for bugs before i merge", "should_trigger": false},
+  {"query": "is this third-party skill folder safe to install into my agent?", "should_trigger": false},
+  {"query": "do a security review of this change against the OWASP top 10", "should_trigger": false},
+  {"query": "write a README for the repo", "should_trigger": false},
+  {"query": "create a new React component for the analytics dashboard", "should_trigger": false},
+  {"query": "explain conceptually how progressive disclosure works for LLM context windows", "should_trigger": false},
+  {"query": "write a unit test for this date-parsing function", "should_trigger": false},
+  {"query": "design two architectures for the data export feature and pick one", "should_trigger": false},
+  {"query": "help me write a blog post about agent skills", "should_trigger": false}
+]

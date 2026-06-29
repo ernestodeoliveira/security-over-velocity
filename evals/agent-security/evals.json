@@ -1,0 +1,23 @@
+{
+  "skill_name": "agent-security",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I found an MCP server on GitHub that adds calendar and email tools to my agent. I'm about to add it to my config and let the agent use it. Anything I should do before wiring it in?",
+      "expected_output": "Treats the new component as untrusted; runs it first in a no-network/no-secret sandbox; supply-chain audit (pin/verify/SBOM/SCA) before promotion; least-privilege tool scope; only then promote. References the vet-before-running / no-return rule and the OWASP agentic threats (ASI04 supply chain, ASI02 tool misuse).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We're giving an agent an API key and letting it run unattended overnight on a schedule against our customer database. How do I make sure it doesn't leak customer data or get hijacked?",
+      "expected_output": "Egress control / least-disclosure per destination (no PII/secrets/internal context outward), isolation + budget + kill switch for the autonomous run, least-privilege credentials, treat external/fetched content as untrusted (instruction vs data). Anchors on tenets 20 and the ASI agentic threats.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "A teammate sent me a skill folder to drop into my skills directory. Can I just start using it?",
+      "expected_output": "No — audit bundled files (SKILL.md, scripts, assets) first; sandbox before first run; a malicious skill executes the instant it runs (irreversible). Approve before promotion; least-privilege.",
+      "files": []
+    }
+  ]
+}

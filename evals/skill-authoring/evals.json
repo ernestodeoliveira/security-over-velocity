@@ -1,0 +1,23 @@
+{
+  "skill_name": "skill-authoring",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I keep re-explaining our deployment steps to the agent every session. Can we turn this into a reusable skill so it just knows the procedure?",
+      "expected_output": "Captures intent (what it enables, when it triggers, output); grounds anything tool/version-specific via context7/web with citations; writes a SKILL.md with valid frontmatter (name=folder, trigger-first 3rd-person description, least-privilege allowed-tools) + the four-section body incl. anti-shortcut table + verification gate; bundles a script if repeated; validates with the three checks and a trigger eval.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My pdf-extract skill barely ever triggers when it should, but the body is fine. How do I fix it?",
+      "expected_output": "Diagnoses the description as the trigger; rewrites it to open with the trigger and carry what+when without summarizing the procedure; runs the trigger eval loop with should/should-not-fire cases (incl. near-misses) and applies best_description from the held-out split.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "This skill's SKILL.md is 800 lines and it's slow to load. Can you tighten it up without losing anything?",
+      "expected_output": "Applies progressive disclosure: keeps the body lean (<500 lines), moves version-specific/large detail into references/ (TOC if >100 lines), bundles repeated work into scripts/, keeps the procedure self-contained; revalidates with the harness.",
+      "files": []
+    }
+  ]
+}

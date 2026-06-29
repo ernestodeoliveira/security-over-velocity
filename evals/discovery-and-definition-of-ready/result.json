@@ -1,0 +1,188 @@
+{
+  "skill_name": "discovery-and-definition-of-ready",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when opening any new feature or step, before any spec or code \u2014 even if the user shows up already 'knowing what they want' and never asks for a discovery phase. It interviews for the real intent and gates entry on a Definition of Ready, so the work that starts is the work actually wanted; for turning that confirmed intent into an executable spec with acceptance criteria, use spec-driven-development instead.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 13,
+    "failed": 7,
+    "pass_rate": 0.65
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 3,
+    "pass_rate": 0.3
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 8,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 486.3,
+  "results": [
+    {
+      "query": "Starting a new feature: let users invite teammates to a workspace. Product says it's straightforward so I'd like to just start coding the invite endpoint now.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "We're kicking off PROJ-77, a saved-filters feature for the reports page. I have a rough idea but nothing nailed down \u2014 how should we begin?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "before the team picks up the 'bulk archive' story next sprint i want to make sure its actually ready to start. can you check if its ready?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "The client emailed 'we need a dashboard'. That's basically all I have. Where do I even start before building anything?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "I keep building things and then finding out it wasn't what the user actually wanted. Help me set up the right intake so the work that starts is the work they want.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "New step: add SSO login. I'm pretty confident I know exactly what's needed, going to dive straight into the auth code in src/auth/sso.ts.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Can you interview me about this feature one question at a time so we surface the edge cases and out-of-scope before we commit to building it?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we want an export feature. honestly not sure what fields, what format, or where it should live yet \u2014 can you help figure out what's really being asked for?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Whats a good entry checklist to confirm a backlog item is ready: clear spec, acceptance criteria, dependencies, edge cases, out of scope, before we let anyone start it?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Before we open this ticket for work, I want to calibrate how confident we actually are that we understand the request, and only proceed if we're near certain.",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "The intent is confirmed and agreed \u2014 now write the executable spec with the acceptance criteria and behavior for the import feature.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "We've finished discovery and the requirements are clear. Turn this confirmed intent into a formal spec document we can build from.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "There are two viable ways to build the notifications backend \u2014 websockets vs polling. Help me weigh the approaches and choose an architecture.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "The requirements are settled. Now design the solution: data model, service boundaries, and which queue technology fits the throughput.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "We know exactly what to build and have the spec. Write the failing tests first for the password-reset flow before I implement it.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "How do I know when this feature is DONE? I need an exit checklist of what 'finished' means before I close the ticket.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "The spec is written and reviewed \u2014 break it into the implementation tasks and sequence them for the team.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Review this pull request for the export feature for correctness and any shortcuts before we merge it.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Set up the automated CI gates that must pass \u2014 lint, tests, type-check \u2014 before any merge to main.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Intent's confirmed and the spec exists. I just need help picking the cheapest model tier that's still good enough to run the classification step.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

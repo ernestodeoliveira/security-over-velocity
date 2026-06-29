@@ -1,0 +1,22 @@
+[
+  {"query": "before i build the retry logic on top of it, i'm assuming our sqs client is idempotent — but i'm honestly not sure", "should_trigger": true},
+  {"query": "i think the legacy getConfig() reads from env vars, and my whole change depends on that — should i actually check first?", "should_trigger": true},
+  {"query": "we're about to ship assuming the upstream api always returns UTC timestamps, that feels risky to bet on", "should_trigger": true},
+  {"query": "i'm pretty sure this function handles nulls but i never verified it, and the fix rests entirely on that", "should_trigger": true},
+  {"query": "the docs say the cache ttl is 60s and i want to rely on that — is it actually true in our config?", "should_trigger": true},
+  {"query": "i'm assuming these two services use the same user-id format, double-check before i wire them together", "should_trigger": true},
+  {"query": "everyone says the backfill migration already ran in prod, but i'm not certain and i'm about to build on it", "should_trigger": true},
+  {"query": "it should work because the types line up, but i haven't actually run it — walk me through verifying before i commit", "should_trigger": true},
+  {"query": "i keep assuming this endpoint is rate-limited server-side, confirm it before i skip the client-side throttle", "should_trigger": true},
+  {"query": "i believe this image library is thread-safe but the whole worker design assumes it — confirm or flag it", "should_trigger": true},
+  {"query": "the csv import fails with a weird encoding error, debug it", "should_trigger": false},
+  {"query": "implement the email format validator for the signup flow", "should_trigger": false},
+  {"query": "review my PR before it merges", "should_trigger": false},
+  {"query": "design the api contract for the v2 payments endpoint", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for the search feature", "should_trigger": false},
+  {"query": "give me two design options for the queue layer with tradeoffs", "should_trigger": false},
+  {"query": "simplify this tangled pricing function without changing behavior", "should_trigger": false},
+  {"query": "the orders query is slow, optimize it", "should_trigger": false},
+  {"query": "document the decision to use the queue design in an ADR", "should_trigger": false},
+  {"query": "is this feature ready to start? check whether the requirements and dependencies are nailed down", "should_trigger": false}
+]

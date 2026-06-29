@@ -1,0 +1,188 @@
+{
+  "skill_name": "subagent-context-hygiene",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when a task is read-heavy or messy \u2014 sweeping many files, exploring a large or unfamiliar repository, or checking long outputs \u2014 before any of that lands in the main session. It keeps the main thread holding only the plan and the decisions by running the heavy, disposable reading in isolated windows that hand back only the signal, so the working context never fills with raw material; for fanning genuinely independent work across several agents to cut wall-clock time, use parallel-orchestration.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 14,
+    "failed": 6,
+    "pass_rate": 0.7
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 4,
+    "pass_rate": 0.4
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 13,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 457.5,
+  "results": [
+    {
+      "query": "I need to grep through a massive monorepo to find all callers \u2014 how do I do that without trashing my main session's context?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "this task involves reading a ton of files and long logs; I don't want all that dumped into my working context",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "delegate the exploration of this big unfamiliar repo to a subagent and have it return just a condensed map",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "should I paste this 2000-line report into the prompt, or is there a better way to hand it to a subagent?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the main session keeps getting polluted with huge file dumps \u2014 how do I keep only the plan and decisions in it?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "have a subagent verify this long diff in an isolated window and report back a short summary",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "my controller agent keeps re-doing tasks it already finished after a compaction \u2014 how do I keep a progress file that survives?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "offload the heavy reading and research to isolated agents and keep my context lean",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "checking these long test outputs is blowing up my context \u2014 can a subagent do it and summarize?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i'm about to explore a huge codebase; how do I keep the noise out of the main thread?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "this feature is big \u2014 how do I split it into vertical slices and clean sessions?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "fan this independent work out across N parallel agents to cut wall-clock time",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "hand the implementation to a cheap executor model and review on the strong one",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our long sessions cost too much \u2014 how do I reduce token spend?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the five context-file layers for the repo",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "give each agent its own worktree so they don't step on each other",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and AC for this change first",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "build evals to tell if the agent is improving or regressing",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "record this recurring mistake as a lesson for next time",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review this PR for security issues",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

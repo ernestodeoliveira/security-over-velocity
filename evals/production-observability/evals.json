@@ -1,0 +1,23 @@
+{
+  "skill_name": "production-observability",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're about to ship a new payments service to production. Make sure we can actually tell if it's healthy and find where it broke when something goes wrong.",
+      "expected_output": "Starts from the on-call questions ('is it healthy?', 'where did it break?', 'who is affected?') and instruments to answer them. Adds structured logs carrying a request/trace id; tracks the signals that reflect user pain (the four golden signals, with RED for the request path and USE for resources) with latency as a distribution separating success from failure; keeps metric labels bounded (no userID/raw URL); propagates trace context across boundaries; and defines at least one alert on a user-facing symptom gated on an SLO/error budget, test-fired and linked to a runbook. Does not page on raw cause metrics like CPU, and treats any burn-rate numbers as tunable examples, not standards.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our checkout service logs a ton but when it broke last week we couldn't figure out what happened. Help us fix our observability.",
+      "expected_output": "Diagnoses the gap as uncorrelated, unstructured logging and missing signal coverage. Introduces a correlation/trace id stamped on every log line so you can pivot from a metric or trace to the relevant logs; replaces vanity counts with the golden signals / RED; ensures latency is tracked as a tail distribution (p95/p99) with failures separated; checks metric-label cardinality; and makes alerts symptom-based on an SLO. Frames the result against the test: can on-call answer 'is it healthy / where did it break' without opening the code.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Set up alerting for the new orders API. I don't want to get paged for nonsense.",
+      "expected_output": "Builds symptom-based alerting: pages on a user-facing symptom (an SLO burn / elevated user-visible error rate), not on internal causes like high CPU or a pod restart, which are kept as debugging aids. Ties the alert to an SLO and error budget, recommends multiwindow burn-rate alerting with the published numbers framed as tunable starting parameters, test-fires the alert once, and links a runbook. Explicitly avoids cause-based pages that create noise.",
+      "files": []
+    }
+  ]
+}

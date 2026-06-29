@@ -1,0 +1,22 @@
+[
+  {"query": "I'm about to add caching to the product API. There's one obvious way to do it but I want to weigh a couple of approaches before I commit. Help me think through the trade-offs.", "should_trigger": true},
+  {"query": "Before I write the migration for the new billing tables, can we compare a few design options and pick the best fit? It feels like a one-way-door decision.", "should_trigger": true},
+  {"query": "we need to pick how to do background jobs for the export feature - cron, a queue worker, or a managed scheduler. lay out the alternatives and the pros and cons before i build it", "should_trigger": true},
+  {"query": "I was just going to hardcode the retry loop inline because it works, but should I be considering other approaches first?", "should_trigger": true},
+  {"query": "planning PLAT-318 rate limiting. fastest path is an in-memory counter. is that the right design or am i taking a shortcut i'll regret?", "should_trigger": true},
+  {"query": "I want to build a full pluggable provider abstraction for notifications even though we only send email today. Is that the right call before I start coding?", "should_trigger": true},
+  {"query": "There's a quick hack that ships this by Friday and a cleaner rewrite. How do I decide, and if I take the quick one how should I record it?", "should_trigger": true},
+  {"query": "Help me plan the search feature. I have an obvious implementation in mind but I haven't really considered whether it's the best fit for what we actually need.", "should_trigger": true},
+  {"query": "we're choosing between embedding the logic in the monolith or pulling it into a separate service. need to think through maintainability and how hard each is to undo before writing anything", "should_trigger": true},
+  {"query": "Before coding the new auth flow, can you generate two or three viable approaches and compare them on cost and blast radius?", "should_trigger": true},
+  {"query": "The approach is already decided and approved. Now I need to turn the expected behavior into acceptance criteria and write the failing tests first. Help me set those up.", "should_trigger": false},
+  {"query": "Can you write the acceptance criteria and Given/When/Then scenarios for the checkout feature so we pin down exactly what it should do?", "should_trigger": false},
+  {"query": "Is this work actually ready to start? I want to check the problem is well understood and the definition of ready is met before anyone designs anything.", "should_trigger": false},
+  {"query": "We keep starting tickets that turn out to be underspecified. Help me frame the problem and decide if PLAT-318 is ready for the team to pick up.", "should_trigger": false},
+  {"query": "The design decision was made last week. I just need to write it up as an ADR so the reasoning is documented for future readers.", "should_trigger": false},
+  {"query": "Where do our architecture decision records live and what template should I use to record the choice we already settled on?", "should_trigger": false},
+  {"query": "The PR is ready for merge. Can you do a code review pass over the diff for correctness and any silent hacks?", "should_trigger": false},
+  {"query": "Run a security review against the OWASP Top 10 on the changes in this branch before we ship.", "should_trigger": false},
+  {"query": "The implementation is done and tests pass. Help me confirm it meets the definition of done before I close the ticket.", "should_trigger": false},
+  {"query": "I got code review feedback that the approach is wrong. Help me work through whether to accept the suggestions before I rewrite anything.", "should_trigger": false}
+]

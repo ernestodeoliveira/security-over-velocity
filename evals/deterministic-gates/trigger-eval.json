@@ -1,0 +1,22 @@
+[
+  {"query": "We've written 'never merge with failing types' in three different docs and it still keeps happening — I want this to be physically impossible to skip, not just written down somewhere.", "should_trigger": true},
+  {"query": "set up the quality pipeline for our new service so lint, types, unit tests, and the security pass all have to be green before anything can merge", "should_trigger": true},
+  {"query": "our advisory coding rules in CLAUDE.md keep getting ignored by the agent — how do I actually enforce them instead of just reminding it?", "should_trigger": true},
+  {"query": "i hate waiting 40 min for e2e to find out a lint rule failed. can we order the ci checks so the cheap fast ones fail first?", "should_trigger": true},
+  {"query": "We have a pre-commit hook locally but people bypass it with --no-verify and merge broken stuff anyway. How do I close that hole?", "should_trigger": true},
+  {"query": "make a hook that blocks the commit if the security review or tests fail, and mirror the same checks in CI so there's no way around it", "should_trigger": true},
+  {"query": "the build's been red on main for two days and everyone just keeps merging on top of it — what's the right way to stop this from being optional?", "should_trigger": true},
+  {"query": "our agent dives into work before loading the routing skill half the time. i want loading it forced by a session-start hook every time, not something it's supposed to remember", "should_trigger": true},
+  {"query": "the team's style guide is just a wiki page nobody follows. how do I turn the rules that actually matter into something the pipeline enforces automatically?", "should_trigger": true},
+  {"query": "I want lint, type, unit, build, integration, e2e, security and bundle-size all wired as ordered gates that block a merge until they pass", "should_trigger": true},
+  {"query": "what should go on our Definition of Done checklist for a story before we call it complete?", "should_trigger": false},
+  {"query": "help me write the team's coding conventions doc — naming, file layout, when to prefer composition over inheritance", "should_trigger": false},
+  {"query": "do a code review of this pull request and flag correctness and architecture issues across the diff", "should_trigger": false},
+  {"query": "run a security review of the pending changes for OWASP Top 10 vulnerabilities like injection and broken access control", "should_trigger": false},
+  {"query": "I got code review feedback I think is wrong — how should I push back on it without just performatively agreeing?", "should_trigger": false},
+  {"query": "the e2e suite is flaky and times out intermittently — help me debug why the tests are failing nondeterministically", "should_trigger": false},
+  {"query": "write the unit tests first for this new pricing function before I implement it, TDD style", "should_trigger": false},
+  {"query": "help me decide between two architectures for the notification service — queue-based fan-out vs synchronous calls", "should_trigger": false},
+  {"query": "draft the acceptance criteria and the definition of ready for this discovery ticket before we start", "should_trigger": false},
+  {"query": "our CI is slow — can you speed up the actual test execution by parallelizing the suite and caching dependencies?", "should_trigger": false}
+]

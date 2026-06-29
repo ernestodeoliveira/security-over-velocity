@@ -1,0 +1,23 @@
+{
+  "skill_name": "parallel-worktrees",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm about to have 4 agents work on the same repo at the same time and they keep stepping on each other — one's commit leaves another with a dirty index. How should I set this up?",
+      "expected_output": "Maps disjoint file ownership up front, then gives each agent its own worktree on its own branch (private working directory, HEAD, and index; shared object store and one refs/heads namespace). Has each agent stay inside its own worktree, serializes operations that write shared repo metadata, and integrates by merging into one mainline one branch at a time, then tears worktrees down with the tool's own removal. Frames git worktrees as the adaptable example of 'isolate the working state, share one history'.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Two of my agents keep failing with 'Unable to create .git/index.lock: File exists' when they run concurrently in the same checkout. What's going on and how do I fix it?",
+      "expected_output": "Explains the single repository-level lock: concurrent git writes in one working directory collide on index.lock, and one agent's branch-switch/commit mutates HEAD/index under the other. Fix is one worktree per agent (private index/HEAD removes the race) plus serializing the few operations that write shared metadata (object store, packed-refs). Does not recommend forcing two worktrees onto one branch.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to run several feature builds in parallel on one codebase and integrate them at the end without a giant merge mess. How do I structure it?",
+      "expected_output": "Insists on a disjoint file-ownership map first (overlap only defers conflicts to merge time, sometimes worse), one worktree + distinct branch per stream, and a serialized merge back so each merge sees the prior ones — conflicts surface incrementally. Notes worktrees aren't independent clones (shared history/refs) and that diminishing returns set in as more concurrent changes raise merge cost (reasoning, not a fixed cap).",
+      "files": []
+    }
+  ]
+}

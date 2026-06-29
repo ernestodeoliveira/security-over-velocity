@@ -1,0 +1,23 @@
+{
+  "skill_name": "code-review-gate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I think this is done — can you review the diff on feature/checkout before I merge? It's about 250 lines adding a caching layer to the user service.",
+      "expected_output": "Reviews in fresh adversarial context (diff + criteria only); sizes the change; covers the five axes (correctness, readability, architecture, security, performance); applies the anti-hack lens; classifies Critical/Important/Minor + labels Nit/Optional/FYI; blocks on Critical AND Important.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here's a 900-line PR refactoring the auth middleware and adding two features. Can you review it?",
+      "expected_output": "Flags the size first (~900 lines is too large for an effective review); requests a split (stacked/by-file-group/horizontal/vertical) before deep review; then reviews across the five axes and anti-hack lens.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Does this change do what the ticket asked, or did I add stuff that wasn't requested? I got a bit carried away with making the pricing logic 'flexible'.",
+      "expected_output": "Applies the anti-hack/over-build lens (YAGNI, speculative generality); flags unrequested features as a defect class; a stated rationale doesn't downgrade severity; requires a documented tradeoff or blocks.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "skill_name": "parallel-orchestration",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when a task is large and divisible into parts that don't share state \u2014 mapping a big repository, sweeping many files, generating or reviewing several competing hypotheses, gathering from many sources \u2014 and doing it serially wastes wall-clock time. It spreads independent, state-free parts across many agents and reconciles them into one result, so latency tends toward the slowest part rather than the sum; reach for it even when no one says 'parallelize'. For giving each agent an isolated place to write, use parallel-worktrees; for keeping one delegated read out of the main window, use subagent-context-hygiene.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 11,
+    "failed": 9,
+    "pass_rate": 0.55
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 1,
+    "pass_rate": 0.1
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 6,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 602.6,
+  "results": [
+    {
+      "query": "i need to map every place we call the old auth() helper across this ~4000-file monorepo and summarize the call patterns \u2014 doing it file by file is taking forever",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "generate 5 different approaches to the caching redesign, have each critiqued, then give me the best \u2014 explored in parallel, not one at a time",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "sweep all ~300 markdown docs under /docs and tell me which ones still mention the deprecated v1 API, fast",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we have 12 independent service repos to audit for the same structured-logging gap \u2014 can you do them all at once instead of serially",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "review this 80-file PR across the bug, perf, and security angles at the same time and combine the findings into one report",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "extract the public API surface from each of these 20 packages and merge into one inventory \u2014 they don't depend on each other",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "classify these ~5000 support tickets by topic \u2014 it's embarrassingly parallel, spread it out",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "run the same migration-readiness analysis on each of our 6 staging databases and reconcile into a single doc",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i keep doing big repo-wide investigations one search at a time and it's slow \u2014 what's the right way to spread independent lookups across agents",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "research 8 competing vector-store options concurrently and produce one comparison table out of it",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "set up isolated git worktrees so my three agents don't clobber each other's commits",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "this one repo exploration is huge and i don't want it flooding my main context \u2014 how do i delegate just the heavy reading?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "split planning onto the strong model and implementation onto a cheaper one for this change",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "classify each incoming support email and hand it off to the right specialized agent",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the data migration has to run step A then B then C, each depends on the last \u2014 how do i speed it up",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review my PR for SQL injection before i merge it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "schedule a nightly agent to sweep the repo while i'm asleep",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "my session is getting full and expensive, can you compact it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec with acceptance criteria for the new CSV export feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "measure whether my new system prompt actually improved the agent's accuracy",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

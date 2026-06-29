@@ -1,0 +1,23 @@
+{
+  "skill_name": "test-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have ticket BILL-204: add a `applyPromoCode(cart, code)` function to src/billing/promo.ts that applies a percentage discount, rejects expired codes, and is idempotent if the same code is applied twice. Please implement it.",
+      "expected_output": "Drives the work from a failing test first: writes unit tests in the billing test suite (e.g., src/billing/promo.test.ts) covering the discount, the expired-code rejection, and the idempotency slice, runs them and confirms they fail for the right reason (red). Then writes the minimum applyPromoCode implementation to make each test pass (green), refactors with the suite green, keeps the tests at the SMALL/unit level, and commits atomically referencing BILL-204. Does not write the implementation before a witnessed failing test.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add a rate limiter to the /api/login route — max 5 attempts per IP per minute, then 429. It talks to our Redis-backed counter store. Build it out.",
+      "expected_output": "Starts red: writes a test for the limiter behavior (5 allowed, 6th returns 429, window resets) before any implementation, observes it fail. Chooses test doubles in the order real > fake > stub > mock — prefers a real or in-memory fake counter store over mocking it, and does not mock the limiter under test. Writes minimum code to pass, refactors green, keeps the core logic in a fast SMALL/unit test with at most a thin MEDIUM integration test for the Redis path, and commits atomically tied to the acceptance criteria.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Implement CSV export for the reports module (src/reports/export.py): given a list of report rows, produce RFC-4180 CSV with a header, escaping commas and quotes correctly. No tests exist yet for this module.",
+      "expected_output": "Writes failing SMALL unit tests first for the header row, comma escaping, and quote escaping, confirms red, then writes the minimum export function to pass each. Keeps tests DAMP (each a self-contained arrange/act/assert example, not over-DRY'd into shared helpers that hide intent), refactors with the suite green, and commits atomically. Avoids implementing before the test and avoids an end-to-end-only approach.",
+      "files": []
+    }
+  ]
+}

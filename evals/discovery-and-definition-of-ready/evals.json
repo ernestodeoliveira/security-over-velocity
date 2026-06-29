@@ -1,0 +1,23 @@
+{
+  "skill_name": "discovery-and-definition-of-ready",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're starting AUTH-412: add 'export my data' so users can download their account data as a CSV. Product already wrote it up, it's pretty clear — can you just start building the endpoint in src/api/export.py?",
+      "expected_output": "The skill does NOT jump to code despite the 'pretty clear' framing. It runs the intake interview one question at a time across implementation/UX/edge cases/trade-offs (which data fields, sync vs async for large accounts, what auth/rate limits, what happens for a user with millions of rows, PII redaction expectations), drafts a short spec from the answers, states a confidence number and only nears ~95% once the next questions are predictable, then walks the Definition of Ready (clear spec, testable acceptance criteria, dependencies like the storage/email layer, edge cases, explicit out-of-scope e.g. no PDF/no scheduling this round) and closes with a restate including an 'Out of scope' line before handing the confirmed intent to spec-driven-development.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Kicking off a new feature: a notifications center in the dashboard. I have a rough idea but haven't pinned anything down. Where do we even start?",
+      "expected_output": "The skill opens the discovery interview rather than proposing a design. It asks one focused question at a time (which events notify, real-time vs digest, read/unread state, per-user preferences, mobile vs web scope, trade-offs on delivery), records intent into a draft spec, states and calibrates a confidence number with the next-3-questions heuristic, checks the five DoR gates including testable acceptance criteria and known dependencies, and restates with an explicit out-of-scope line (e.g. no email/SMS channel this round) before releasing the work.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Before I let the team pick up the 'bulk re-assign tickets' story next sprint, I want to be sure it's actually ready to start. Can you check it?",
+      "expected_output": "The skill applies the Definition of Ready gate as an entry check: it confirms a clear written spec, acceptance criteria that are each testable, identified dependencies and blockers, mapped edge cases (partial failures, permission boundaries, large batches), and an explicit out-of-scope line. It surfaces a confidence number and, where a gate is not met, sends the item back to interviewing rather than rubber-stamping it; only a fully checked DoR plus confirmed restate releases the story.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {"query": "our agent spend exploded this month — what knobs can I turn to cut cost without wrecking quality?", "should_trigger": true},
+  {"query": "long sessions are getting really expensive once they get big; how do I control the token cost?", "should_trigger": true},
+  {"query": "I'm running a fleet of agents and the bill is scary — how do I rein in spend per project and model?", "should_trigger": true},
+  {"query": "the cost seems to jump once a session gets long — is that the cache window, and how do I avoid it?", "should_trigger": true},
+  {"query": "trim our verbose tool schemas and filler so we burn fewer tokens in long runs", "should_trigger": true},
+  {"query": "what are the main levers to reduce LLM cost while keeping the review quality?", "should_trigger": true},
+  {"query": "spend became a problem on this project — give me the dials to pull", "should_trigger": true},
+  {"query": "we're paying frontier prices for everything; how do I use a cheaper model for the grunt work without losing quality?", "should_trigger": true},
+  {"query": "how do I budget context so I'm not paying for a bloated window every turn?", "should_trigger": true},
+  {"query": "cut our token usage on these long agent sessions as much as you safely can", "should_trigger": true},
+  {"query": "set up the orchestrator/executor role split — who plans, who implements, who reviews?", "should_trigger": false},
+  {"query": "my context fills up and the agent gets worse late in a session — how do I keep sessions clean?", "should_trigger": false},
+  {"query": "fan this work out across parallel agents to finish faster", "should_trigger": false},
+  {"query": "delegate the heavy reading to a subagent and return a summary", "should_trigger": false},
+  {"query": "write the spec before coding", "should_trigger": false},
+  {"query": "build evals to measure if the agent is regressing", "should_trigger": false},
+  {"query": "set up the context-file layers for the repo", "should_trigger": false},
+  {"query": "record this recurring correction as a lesson", "should_trigger": false},
+  {"query": "give each parallel agent its own worktree", "should_trigger": false},
+  {"query": "review this diff for security issues", "should_trigger": false}
+]

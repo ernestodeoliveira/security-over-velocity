@@ -1,0 +1,188 @@
+{
+  "skill_name": "e2e-as-final-gate",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when closing a step or PR whose behavior crosses the whole application \u2014 an end-to-end user journey \u2014 where a passing type-check and green unit tests still don't prove the real flow works. It makes the deterministic end-to-end suite the contract the agent must satisfy: green observed in this session as evidence before 'done', never a self-assessment or a prior turn's claim, with no human in the verification loop. For locking this and the other checks into a blocking pipeline, use deterministic-gates.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 12,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 185.2,
+  "results": [
+    {
+      "query": "before i mark this checkout flow done, how do i actually prove the whole purchase journey works end to end \u2014 not just that the unit tests pass",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the agent says the signup feature is complete but i don't trust it \u2014 units are green but does the real flow actually work",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i fixed a bug; how do i make sure my regression test actually catches it and isn't green either way",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "set it up so the agent only marks the task done when the end-to-end suite is green, with no human checking",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we have a flow with no automated test yet \u2014 can an agent drive the browser to verify it, then turn that into a real test",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "my e2e tests are flaky and i keep retrying until green \u2014 how do i make the suite a trustworthy gate again",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the agent keeps claiming the tests pass without running them this turn \u2014 how do i force it to show evidence",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "what's the right final gate for a feature whose behavior spans the entire application before opening the PR",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i want the real user journey verified headless in CI as the contract before we ship",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "this onboarding wizard crosses the whole app \u2014 type-check is green but i want proof the wired-together flow works",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "review this PR for auth and injection vulnerabilities before merge",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the blocking hook plus CI that runs lint/type/unit and refuses to merge on failure",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the unit tests first for this pure pricing function, red-green-refactor",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "do a general code review of my refactor for readability and naming",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "my checkout endpoint is slow under load, profile it and find the bottleneck",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the bug reproduces now \u2014 help me root-cause it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "decide between two architectures for the payments service",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "trace each test back to its acceptance criterion in the backlog",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up isolated worktrees so my parallel agents don't collide",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "instrument the service with structured logs, metrics, and tracing for production",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

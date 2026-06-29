@@ -1,0 +1,188 @@
+{
+  "skill_name": "standard-change-prompt",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when writing any request for an executor or subagent, even when the task seems simple enough to send in one sentence \u2014 a one-line ask leaves gaps the executor fills with a confident guess. It produces a self-contained, verifiable delegation brief that leaves no decision to invention; for the planning/verifying role split that issues and checks these briefs, use orchestrator-executor, and for the durable spec a brief points back to, use spec-driven-development.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 16,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 363.6,
+  "results": [
+    {
+      "query": "I'm about to delegate a task to a subagent \u2014 can you help me write the request so it has everything it needs and doesn't guess?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Turn this one-line ask into a proper brief for the executor: 'add pagination to the orders list endpoint, 25 per page'.",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "before i hand this off to an agent i want to package the change properly \u2014 files to change, what's out of scope, acceptance criteria, the works",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "It's a small change so I was just going to message the executor a sentence. Is that enough or should I write something more structured?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Write me a delegation brief for JIRA-882: swap the deprecated moment.js calls in src/utils/date.ts for date-fns, keep the public function signatures identical.",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "my prompts to the coding agent keep coming back wrong because they fill in details i never gave \u2014 how do i write a request that leaves no gaps?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I need a self-contained task spec to send a subagent: objective, requirements, constraints, edge cases, and how it should verify before reporting done.",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "going to spin up a worker to refactor the auth middleware. give me the full instruction doc including the out-of-scope section and a verification step",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "How do I phrase the constraints in an agent request so it doesn't refactor stuff I didn't ask it to touch?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "draft the brief I send the executor for adding a dark-mode toggle to settings.tsx, pattern after the existing theme switcher, tests green before it returns",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Set up the orchestrator/executor role split for this project \u2014 who plans, who implements, and who verifies the handoff?",
+      "should_trigger": false,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Which model tier should do the planning versus the actual coding when I split the work across agents?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I need to write the durable spec for the new notifications feature before any code gets written \u2014 requirements, scope, the architecture decisions.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Help me write a specification document for the payments module that the whole team works from across the next few sprints.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Review this pull request for correctness and security issues before I merge it.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Define the Definition of Done for our team so we agree on what 'finished' means for a ticket.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Write the failing test first for this new discount-calculation function, then implement it.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I got code review feedback that seems wrong \u2014 how should I respond to the reviewer's comments?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Set up the CI gates \u2014 lint, type-check, and test commands that must pass before a branch can merge.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "How do I get my user requirements and acceptance criteria ready so a story is actually ready to start?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

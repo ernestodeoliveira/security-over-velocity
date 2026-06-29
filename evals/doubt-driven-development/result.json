@@ -1,0 +1,188 @@
+{
+  "skill_name": "doubt-driven-development",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when a decision rests on an assumption nobody has actually checked \u2014 'getConfig probably reads from env', 'the queue client is idempotent', 'the upstream always returns UTC', 'the types line up so it must work' \u2014 especially when the assumption feels too obvious to question. It treats confidence as a hypothesis rather than a fact: load-bearing assumptions are tested against the source, the docs, or a quick experiment before anything depends on them, and whatever can't be confirmed is flagged as uncertain and surfaced instead of quietly trusted. This is the guard against confirmation bias and unfounded certainty; for pinning required behavior in a written spec, that's spec-driven-development.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 12,
+    "failed": 8,
+    "pass_rate": 0.6
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 2,
+    "pass_rate": 0.2
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 9,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 856.1,
+  "results": [
+    {
+      "query": "before i build the retry logic on top of it, i'm assuming our sqs client is idempotent \u2014 but i'm honestly not sure",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i think the legacy getConfig() reads from env vars, and my whole change depends on that \u2014 should i actually check first?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we're about to ship assuming the upstream api always returns UTC timestamps, that feels risky to bet on",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i'm pretty sure this function handles nulls but i never verified it, and the fix rests entirely on that",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the docs say the cache ttl is 60s and i want to rely on that \u2014 is it actually true in our config?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i'm assuming these two services use the same user-id format, double-check before i wire them together",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "everyone says the backfill migration already ran in prod, but i'm not certain and i'm about to build on it",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "it should work because the types line up, but i haven't actually run it \u2014 walk me through verifying before i commit",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i keep assuming this endpoint is rate-limited server-side, confirm it before i skip the client-side throttle",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i believe this image library is thread-safe but the whole worker design assumes it \u2014 confirm or flag it",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the csv import fails with a weird encoding error, debug it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "implement the email format validator for the signup flow",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review my PR before it merges",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the api contract for the v2 payments endpoint",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and acceptance criteria for the search feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "give me two design options for the queue layer with tradeoffs",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "simplify this tangled pricing function without changing behavior",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the orders query is slow, optimize it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "document the decision to use the queue design in an ADR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this feature ready to start? check whether the requirements and dependencies are nailed down",
+      "should_trigger": false,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

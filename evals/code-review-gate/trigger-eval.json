@@ -1,0 +1,22 @@
+[
+  {"query": "can you look over my PR before i merge? it's about 250 lines adding a caching layer to the user service", "should_trigger": true},
+  {"query": "i think this is done — review the diff on feature/checkout and tell me if it's good to merge", "should_trigger": true},
+  {"query": "just wrote this function and it feels a bit convoluted, does it look ok?", "should_trigger": true},
+  {"query": "closing out the ticket, mind giving the change a once-over before it goes in?", "should_trigger": true},
+  {"query": "is this too complex? i added a bunch of special cases to handle pricing edge cases", "should_trigger": true},
+  {"query": "review my code — i copy-pasted some logic from the orders module and tweaked it a bit", "should_trigger": true},
+  {"query": "before this goes in, check it follows our conventions and isn't over-engineered", "should_trigger": true},
+  {"query": "i wrote and reviewed this myself but want a second set of eyes on the API handler diff", "should_trigger": true},
+  {"query": "here's a 900-line PR refactoring the auth middleware, can you review it?", "should_trigger": true},
+  {"query": "did i add stuff that wasn't in the ticket? i got carried away making the export 'flexible'", "should_trigger": true},
+  {"query": "do a security review of this auth change — i'm worried about injection and access control", "should_trigger": false},
+  {"query": "is it safe to install this MCP server into my agent and let it run?", "should_trigger": false},
+  {"query": "scan our dependencies for known CVEs before the release", "should_trigger": false},
+  {"query": "help me write a code-review skill for my team", "should_trigger": false},
+  {"query": "the checkout page is slow, find the bottleneck and fix it", "should_trigger": false},
+  {"query": "write a failing test for this bug before we fix it", "should_trigger": false},
+  {"query": "production is throwing 500s on the orders endpoint, help me figure out what's happening", "should_trigger": false},
+  {"query": "review this PR specifically for OWASP top 10 issues in the new payment flow", "should_trigger": false},
+  {"query": "what's the difference between unit and integration tests?", "should_trigger": false},
+  {"query": "give me two design approaches for the notifications feature and recommend one", "should_trigger": false}
+]

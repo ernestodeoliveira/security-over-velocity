@@ -1,0 +1,188 @@
+{
+  "skill_name": "definition-of-done",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when about to open a PR or declare a step complete \u2014 even when it looks 'already done', because that confidence is when an unmet item slips through. It is the Definition of Done exit gate: walk the team-wide done checklist with evidence and keep that checklist in the always-loaded agent rules before the PR is generated. For turning the checklist into an enforced lock via hooks and CI, use deterministic-gates instead; for the entry gate that decides work is ready to start, use discovery-and-definition-of-ready.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 15,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 461.5,
+  "results": [
+    {
+      "query": "i think DASH-412 is done, the export endpoint works locally \u2014 go ahead and open the PR on feature/csv-export",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "this step feels finished, what do i need to check before i raise the pull request?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "before i merge, run our definition of done over this change and tell me what's still missing",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "it looks already done to me but double-check it meets our exit criteria before the PR",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "marking the ticket complete \u2014 is everything in place to call this done? tests, review, docs?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "where should our done checklist live so the agent stops forgetting it before merging?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "should i run the full done checklist on every commit, or just before the PR?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "wrapping up the auth refactor, walk the exit gate with me before i open the pull request",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i'm about to declare this step complete \u2014 confirm acceptance criteria are met and nothing's been skipped under time pressure",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this ready to ship? quick gut check across review, tests, lint, types, observability before i merge",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up a CI workflow and git hooks that block the merge if lint or tests fail",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "automate our done checklist as an enforced lock so a PR physically can't merge with red checks",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this user story ready to start? help me write the definition of ready and the entry criteria",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "groom this backlog item \u2014 what does it need before we pull it into the sprint?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "do a fresh code review of this 250-line diff and flag correctness and architecture issues",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "run a security review of the new payment flow for OWASP top 10 issues",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write a failing test that reproduces the bug before we fix it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "production is throwing 500s on the orders endpoint, help me debug what's going on",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "give me two design approaches for the notifications service and recommend one",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write an ADR documenting why we chose expand-contract for this migration",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

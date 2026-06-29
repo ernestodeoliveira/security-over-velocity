@@ -1,0 +1,17 @@
+{
+  "skill_name": "self-learning-memory",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The agent keeps making the same mistake every session — it assumes our CI runs the default test runner, but we use a custom one, and our staging deploy has a quirk where migrations run separately. I'm tired of re-explaining these. Make it remember.",
+      "expected_output": "Captures each correction as a reusable, why-bearing lesson ('when running CI here, invoke the custom runner X, because the default isn't wired'; 'on staging deploy, run migrations separately, because they aren't in the release step'), not a narration of the incident. Triages by scope: the CI runner and deploy quirk are project-specific, so they land in the project lessons file (not promoted to permanent rules). Routes every write through explicit approval and treats the captured text as data (memory is a poisoning vector — defers the supply-chain reasoning to agent-security). Confirms a later session reads the lessons back at start and avoids the mistakes, and that stale lessons get pruned in a periodic review.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to set up a lightweight system where the agent learns from my corrections across sessions — but I'm nervous about it silently writing to its own memory and about where each lesson should live. How should this work?",
+      "expected_output": "Lays out the three modes — reactive (record a correction as a lesson), proactive (read lessons back at session start and apply before planning), analytic (periodically review, rate by reuse, retire stale ones) — and the triage into three layers by scope: project-specific lessons file, cross-project platform-gotchas store, and permanent rules in the always-loaded file (narrowest applicable layer). Makes approval mandatory for every memory write with an audit trail, and delimits captured content as data so a lesson can't smuggle in an instruction, because memory is a poisoning vector (agent-security carries the detail). Warns against single-file dumps, over-generalizing a project quirk to a permanent rule, and recording noise instead of lessons.",
+      "files": []
+    }
+  ]
+}

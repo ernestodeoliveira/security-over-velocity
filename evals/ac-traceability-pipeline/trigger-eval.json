@@ -1,0 +1,22 @@
+[
+  {"query": "our team closes tons of tickets but we can't tell if a feature's actually goals-met — how do we trace finished work back to the requirements", "should_trigger": true},
+  {"query": "set it up so every PR ties back to an acceptance criterion in the backlog", "should_trigger": true},
+  {"query": "we keep confusing 'tasks done' with 'goals achieved' across the team — fix the process", "should_trigger": true},
+  {"query": "i want milestones = features and issues = acceptance criteria, with the PR closing the loop", "should_trigger": true},
+  {"query": "how do we make the backlog the source of truth so nothing ships without tracing to a requirement", "should_trigger": true},
+  {"query": "the team needs traceability from each test and commit back to the acceptance criterion it satisfies", "should_trigger": true},
+  {"query": "establish a check step that demands evidence an AC was actually met before we ship, not just a closed issue", "should_trigger": true},
+  {"query": "across our 6-person team, how do i keep local work state in sync with the shared backlog each session", "should_trigger": true},
+  {"query": "stop us shipping on a green tracker that doesn't actually prove the requirement was delivered", "should_trigger": true},
+  {"query": "we lose track of whether merged work met its acceptance criteria — what ritual keeps the backlog honest", "should_trigger": true},
+  {"query": "what should go in our Definition of Done checklist before a PR", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for the export feature", "should_trigger": false},
+  {"query": "verify the checkout flow end to end before the PR", "should_trigger": false},
+  {"query": "set up the CI gate that blocks merges on failing checks", "should_trigger": false},
+  {"query": "i'm a solo dev — how should i organize my task list for this side project", "should_trigger": false},
+  {"query": "review this PR for correctness bugs", "should_trigger": false},
+  {"query": "split the feature work across parallel agents to go faster", "should_trigger": false},
+  {"query": "schedule a nightly agent to triage new issues automatically", "should_trigger": false},
+  {"query": "measure whether the agent's workflow got better or worse after my change", "should_trigger": false},
+  {"query": "interview me to pin down the real requirements before we start building", "should_trigger": false}
+]

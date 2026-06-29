@@ -1,0 +1,22 @@
+[
+  {"query": "starting a brand new feature for our app — user profiles with avatar upload and a settings page. where do i even begin with all this?", "should_trigger": true},
+  {"query": "i've got a ticket to build out the notifications system. walk me through how to actually approach this from the start", "should_trigger": true},
+  {"query": "we've been winging it on this project and skipping steps. i want a proper dev process from intake to shipping — set it up", "should_trigger": true},
+  {"query": "about to start on the checkout redesign — it's a big one, multiple screens and a new payment flow. how do we run this end to end?", "should_trigger": true},
+  {"query": "new feature: add team workspaces with roles and permissions. what's the right way to drive this so we don't skip tests or review?", "should_trigger": true},
+  {"query": "product handed me a vague 'make onboarding better' — i don't even know what to build yet. how do i work through this properly?", "should_trigger": true},
+  {"query": "this feature touches the api, the ui, and a db migration. i don't want to forget a step — coordinate the whole thing for me", "should_trigger": true},
+  {"query": "kicking off a new CLI tool from scratch. what's the workflow from idea all the way to production-ready?", "should_trigger": true},
+  {"query": "ok let's build the new billing page. how should i sequence this — what comes first and which skills do i pull in?", "should_trigger": true},
+  {"query": "i keep just diving into code and regretting it. what's the disciplined way to take on this next feature end to end?", "should_trigger": true},
+  {"query": "this integration test is flaky — fails about 1 in 15 runs in CI but passes locally. find the actual root cause", "should_trigger": false},
+  {"query": "rename the customer_email column to email on the users table with zero downtime", "should_trigger": false},
+  {"query": "write up the blameless postmortem for the 40-minute checkout outage we had yesterday", "should_trigger": false},
+  {"query": "review this PR before we merge — focus on correctness and any security holes", "should_trigger": false},
+  {"query": "the /reports endpoint p95 is 3s under load. profile it and bring it down", "should_trigger": false},
+  {"query": "create a skill that turns our release-notes process into a reusable workflow", "should_trigger": false},
+  {"query": "we picked Postgres over DynamoDB for the events store — capture that decision and the rejected options in an ADR", "should_trigger": false},
+  {"query": "the payment provider call needs a timeout, retries with backoff, and a circuit breaker", "should_trigger": false},
+  {"query": "set up the feature flag and canary so we can roll the new pricing page out gradually and revert fast", "should_trigger": false},
+  {"query": "i think this function already handles null inputs but i'm not sure — verify that before i build on top of it", "should_trigger": false}
+]

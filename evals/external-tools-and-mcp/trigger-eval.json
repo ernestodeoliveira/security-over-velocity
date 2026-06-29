@@ -1,0 +1,22 @@
+[
+  {"query": "i need my agent to read from our internal Postgres and post to a Slack channel — what's the cleanest way to wire that up", "should_trigger": true},
+  {"query": "should i give the agent an MCP server, a REST API key, or just have it click around the browser to operate our CRM", "should_trigger": true},
+  {"query": "the SaaS billing tool we use has no API at all — can the agent still operate it like a person would", "should_trigger": true},
+  {"query": "connect my agent to GitHub and Jira so it can act on issues, scoped safely", "should_trigger": true},
+  {"query": "i want the agent to reach our warehouse and send emails without over-granting access — what's the order of preference for integration methods", "should_trigger": true},
+  {"query": "wiring an external tool into the agent — native protocol vs api vs browser, which first", "should_trigger": true},
+  {"query": "the agent needs to drive a legacy admin UI that has no API — how", "should_trigger": true},
+  {"query": "give the agent the ability to act on systems outside the codebase, least privilege", "should_trigger": true},
+  {"query": "we want the agent to operate a third-party analytics dashboard — should i build an API integration or just script the browser", "should_trigger": true},
+  {"query": "our agent can only edit files right now; i want it to actually do things in our other systems like a human operator could", "should_trigger": true},
+  {"query": "i found an MCP server on github, is it safe to install before i run it", "should_trigger": false},
+  {"query": "review my code for SQL injection vulnerabilities", "should_trigger": false},
+  {"query": "the agent runs unattended overnight against our customer db — how do i stop it leaking data", "should_trigger": false},
+  {"query": "design the REST API contract for our new orders service", "should_trigger": false},
+  {"query": "should the agent be allowed to write to its own memory file automatically", "should_trigger": false},
+  {"query": "schedule the agent to fire on a webhook whenever a ticket is created", "should_trigger": false},
+  {"query": "i want to vet this npm dependency's supply chain before adding it", "should_trigger": false},
+  {"query": "split this big integration task across several parallel agents", "should_trigger": false},
+  {"query": "set up the deterministic CI gate that blocks failing merges", "should_trigger": false},
+  {"query": "build me an internal dashboard to visualize our metrics", "should_trigger": false}
+]

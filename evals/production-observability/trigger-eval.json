@@ -1,0 +1,22 @@
+[
+  {"query": "we're launching a new payments service next week — make sure we can tell if it's healthy and where it broke", "should_trigger": true},
+  {"query": "our checkout service logs a ton but when it broke last week we couldn't tell what happened, fix our observability", "should_trigger": true},
+  {"query": "set up alerting for the orders api, i don't want to get paged for nonsense", "should_trigger": true},
+  {"query": "add distributed tracing so i can follow one request across our four services", "should_trigger": true},
+  {"query": "we have zero dashboards for the new worker, instrument it before it goes live", "should_trigger": true},
+  {"query": "define SLOs and error budgets for the search service and wire up burn-rate alerts", "should_trigger": true},
+  {"query": "our metric cardinality blew up the backend because we're labeling by userid, help", "should_trigger": true},
+  {"query": "i want to be able to answer 'is the api healthy' at 3am without reading the code", "should_trigger": true},
+  {"query": "stamp a correlation id on every log line so we can trace a request through the whole stack", "should_trigger": true},
+  {"query": "before this cron job ships, add the logging and metrics on-call will need to debug it", "should_trigger": true},
+  {"query": "the prod site is timing out for everyone right now, customers can't check out — help", "should_trigger": false},
+  {"query": "the orders dashboard is sluggish once there are 10k rows, make it snappy", "should_trigger": false},
+  {"query": "the third-party api keeps timing out, add retries and a timeout so we don't hang", "should_trigger": false},
+  {"query": "we got paged, error rate is spiking — what do we do right now", "should_trigger": false},
+  {"query": "design the request/response contract for the metrics ingestion api", "should_trigger": false},
+  {"query": "set up the deterministic ci gates that block merges until checks pass", "should_trigger": false},
+  {"query": "review the PR that adds the new logging middleware", "should_trigger": false},
+  {"query": "the report endpoint p95 went from 200ms to 1.5s, profile it and bring it down", "should_trigger": false},
+  {"query": "write the spec for the new notifications feature", "should_trigger": false},
+  {"query": "roll out the new pricing behind a flag and canary it to 5% first", "should_trigger": false}
+]

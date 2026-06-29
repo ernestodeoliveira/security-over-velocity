@@ -1,0 +1,188 @@
+{
+  "skill_name": "production-observability",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when any code is heading to production \u2014 a new service, an endpoint, a job, or a change to one \u2014 even when nobody asked for monitoring, because the time to make a system answerable is before it breaks, not during the outage. It makes a service able to answer 'is it healthy?' and 'where did it break?' without reading the source: structured logs correlated by a request id, the signals that reflect real user pain (the four golden signals, with RED for request-driven services and USE for resources), bounded metric labels, trace context carried across boundaries, and alerts that page on a user-facing symptom and an SLO budget rather than a raw cause. Making a system observable up front is this skill; reacting to an alert that already fired is incident-response, making something measurably faster is performance-optimization, and handling the failure in code is resilience-and-error-handling.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 15,
+    "failed": 5,
+    "pass_rate": 0.75
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 5,
+    "pass_rate": 0.5
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 16,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 742.9,
+  "results": [
+    {
+      "query": "we're launching a new payments service next week \u2014 make sure we can tell if it's healthy and where it broke",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "our checkout service logs a ton but when it broke last week we couldn't tell what happened, fix our observability",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up alerting for the orders api, i don't want to get paged for nonsense",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "add distributed tracing so i can follow one request across our four services",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we have zero dashboards for the new worker, instrument it before it goes live",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "define SLOs and error budgets for the search service and wire up burn-rate alerts",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "our metric cardinality blew up the backend because we're labeling by userid, help",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i want to be able to answer 'is the api healthy' at 3am without reading the code",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "stamp a correlation id on every log line so we can trace a request through the whole stack",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "before this cron job ships, add the logging and metrics on-call will need to debug it",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the prod site is timing out for everyone right now, customers can't check out \u2014 help",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the orders dashboard is sluggish once there are 10k rows, make it snappy",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the third-party api keeps timing out, add retries and a timeout so we don't hang",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "we got paged, error rate is spiking \u2014 what do we do right now",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the request/response contract for the metrics ingestion api",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the deterministic ci gates that block merges until checks pass",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review the PR that adds the new logging middleware",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the report endpoint p95 went from 200ms to 1.5s, profile it and bring it down",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec for the new notifications feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "roll out the new pricing behind a flag and canary it to 5% first",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

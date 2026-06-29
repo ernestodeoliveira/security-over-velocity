@@ -1,0 +1,17 @@
+{
+  "skill_name": "workflow-evals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm about to overhaul our multi-agent pipeline's prompts and swap one model tier. Last time I changed prompts it 'felt better' in a demo but quietly regressed on real tasks. How do I actually know whether this change helps or hurts before I roll it out?",
+      "expected_output": "Sets up a measurement instead of trusting a demo. Builds golden tasks (known-good outcomes) and a regression suite (edge cases/past failures), with the baseline defined before the change. Scores the execution traces — planner decomposition, brief adherence, handoff cleanliness, path economy — not just the final answers, since a right answer via a looping path is fragile. Judges a sample with an independent reviewer (a separate model as LLM-as-judge against a rubric, or a human) so the agent never grades itself. Runs the same evals across local/CI/production and feeds failing production traces back as new regression cases. Keeps metrics honest and complements (not replaces) the cost view.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our agent did a static review of the codebase and reported it 'reduced p95 latency by 30% and improved the Core Web Vitals.' That feels off since it only read code. How should our evals treat claims like this?",
+      "expected_output": "Flags the metric-honesty violation: an agent reading static code cannot measure a runtime property like p95 latency or Core Web Vitals — those are only observable at runtime. The finding must be labeled 'not measured' and framed as 'potential impact' (e.g., 'a change that may reduce latency — needs a load test'), never reported as a measured fact, because one fabricated number discredits every real one. Recommends separating directly-measurable signals (tool calls, tests green, outcome vs. acceptance criteria) from inferred ones, and capturing this as a rubric in the eval design so static-read inferences are never scored as measured results.",
+      "files": []
+    }
+  ]
+}

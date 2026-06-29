@@ -1,0 +1,101 @@
+{
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "updated": "2026-06-27T22:16:43-03:00",
+  "target_policy": {
+    "hard_gate": "should_not_fire >= 0.90 (protects against sibling false-fires)",
+    "should_fire": "measured and reported, not gated; flagged 'manual-sharpen' only if < 0.40",
+    "reselect_when": "should_not_fire < 0.90",
+    "note": "should_fire is mechanism-capped (~0.1-0.6): Claude handles simple review/debug/orchestrate queries directly without consulting a skill, so it does not 'fire'. Chasing should_fire up trades off should_not_fire, so it is reported, not auto-chased."
+  },
+  "measured": [
+    "ac-traceability-pipeline",
+    "agent-security",
+    "api-and-interface-design",
+    "clean-session-cadence",
+    "code-review-gate",
+    "code-simplification",
+    "context-files-bootstrap",
+    "cost-dials",
+    "definition-of-done",
+    "design-as-code",
+    "deterministic-gates",
+    "dev-workflow",
+    "discovery-and-definition-of-ready",
+    "documentation-and-adrs",
+    "doubt-driven-development",
+    "e2e-as-final-gate",
+    "external-tools-and-mcp",
+    "git-workflow-and-versioning",
+    "incident-response",
+    "orchestrator-executor",
+    "parallel-orchestration",
+    "parallel-worktrees",
+    "performance-optimization",
+    "production-observability",
+    "receiving-code-review",
+    "resilience-and-error-handling",
+    "safe-migrations",
+    "safe-rollout",
+    "scheduled-autonomous-agents",
+    "security-review-gate",
+    "self-learning-memory",
+    "skill-authoring",
+    "solution-design",
+    "spec-driven-development",
+    "standard-change-prompt",
+    "subagent-context-hygiene",
+    "systematic-debugging",
+    "workflow-evals",
+    "writing-rules"
+  ],
+  "pending": [
+    "test-driven-development"
+  ],
+  "blocked": [
+    "test-driven-development"
+  ],
+  "reselected": [],
+  "flagged_manual_sharpen": [
+    {
+      "slug": "parallel-orchestration",
+      "should_fire": 0.1,
+      "should_not_fire": 1.0,
+      "reason": "sf<0.40; snf passes. Mechanism floor + heavy overlap with orchestrator-executor / subagent-context-hygiene."
+    },
+    {
+      "slug": "doubt-driven-development",
+      "should_fire": 0.2,
+      "should_not_fire": 1.0,
+      "reason": "sf<0.40; snf passes. Overlaps with systematic-debugging / direct handling."
+    }
+  ],
+  "boundary_watch": [
+    {
+      "slug": "code-review-gate",
+      "should_fire": 0.4,
+      "note": "exactly at the 0.40 floor"
+    },
+    {
+      "slug": "security-review-gate",
+      "should_fire": 0.4,
+      "note": "exactly at the 0.40 floor"
+    },
+    {
+      "slug": "parallel-worktrees",
+      "should_fire": 0.4,
+      "note": "exactly at the 0.40 floor"
+    }
+  ],
+  "notes": [
+    "2026-06-25 ~17:40 GMT-3: hit the claude -p subscription rate-limit wall on systematic-debugging (soft throttle \u2014 every query timed out at 30s -> 0 triggers across the 20x3 grid). Retried once after cooldown, still degenerate. Per the honesty guardrail, NO result.json written for it; left pending+blocked. Harness stopped cleanly during the post-block cooldown, before spending any quota on the next skill (ac-traceability-pipeline).",
+    "This session measured 4 new (safe-migrations, parallel-orchestration, parallel-worktrees, doubt-driven-development) + 3 prior = 7 total valid. 0 re-selections needed (every measured skill passes should_not_fire >= 0.90). 1 blocked (systematic-debugging). 32 pending.",
+    "All 4 risk-pairs except systematic-debugging are fully measured; every measured sibling has should_not_fire = 1.00 (no cross-firing)."
+  ],
+  "resume": {
+    "after": "the rate-limit window resets (typically the rolling subscription window)",
+    "command": "python3 evals/_measure_triggers.py --all --cooldown 120 --workers 2 --runs 3 --timeout 30",
+    "behavior": "auto-skips any slug that already has a valid result.json; re-attempts systematic-debugging first-in-order among pending; writes result.json + this progress file after each skill; self-stops after 2 consecutive blocks.",
+    "tip": "if still throttled, raise --timeout (e.g. 60) so slow-but-served queries can complete instead of timing out to a false 0, and/or drop --workers 1."
+  }
+}

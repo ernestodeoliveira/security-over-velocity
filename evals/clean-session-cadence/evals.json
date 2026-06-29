@@ -1,0 +1,17 @@
+{
+  "skill_name": "clean-session-cadence",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This feature is big — a whole checkout redesign — and I'm tempted to just point the agent at it and let it run end to end. Last time I did that the session got huge, the answers drifted near the end, and when the last part came out wrong I'd lost the thread on everything else. How should I structure the work?",
+      "expected_output": "Recommends working in thin vertical slices under a Research → Plan → Implement cadence. Decomposes the checkout redesign into end-to-end slices each sized to a single lean session. Plans each slice in one session and persists the plan to disk as a durable artifact, then implements it in a separate session against that plan — so a bad implementation is cheap to discard (the reasoning stays in the artifact). Compacts status back into the plan and opens a fresh session before the window gets stuffed, using ~40–60% context as a calibration heuristic (explicitly not a hard limit) to reset early. Distinguishes itself from subagent-context-hygiene (isolating read-heavy work) — this is the cadence of the main thread.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My agent sessions keep filling up and the quality nose-dives in the back half — by the end it forgets decisions it made earlier and contradicts itself. What's a cleaner way to run these?",
+      "expected_output": "Frames context as the scarce resource and prescribes the clean-session cadence: keep the working window lean, persist the plan and decisions to a durable artifact rather than relying on chat history, and open a fresh session from that artifact before context gets stuffed (the ~40–60% figure as an early-reset prompt, a calibration heuristic). Keeps planning, implementation, and review in separate sessions so each working set stays small and the review stays honest. Notes that compacting status back into the plan is what lets a fresh session resume exactly, and that slices must stay genuinely thin or the big-bang bloat returns.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill_name": "cost-dials",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our agent spend tripled this quarter, mostly from long sessions and a growing fleet of background agents. I need to bring the bill down but I'm worried about wrecking quality. What knobs do I actually turn?",
+      "expected_output": "Frames cost as a knob, not a verdict, and turns three dials without cheapening the verifier. (1) Model split: capable model plans/reviews, cheaper model implements — reusing the split from orchestrator-executor rather than redefining it, noting the saving comes from a good plan. (2) Context budget: keep the window lean and reset to a fresh session before the cache window lapses (past it the cached prefix is re-priced at full cost — a step up, not gradual), using ~40–60% as a calibration heuristic; cadence via clean-session-cadence. (3) Token compression: cut filler and trim verbose tool schemas, treated qualitatively, without dropping the plan/decisions. Protects the verifier (keep review on the capable tier) and makes spend observable per project/model/session, read alongside quality.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Someone on my team suggested we save money by also running the code review on the cheap model and just letting sessions run as long as they want to avoid re-priming context. Is that a good idea?",
+      "expected_output": "Pushes back on both: cheapening the verifier breaks the math of the model split — a cheap reviewer rubber-stamps cheap work, the independent-review benefit evaporates, and the 'saving' returns as rework; the verifier is the one dial never turned down. And letting a session run past the cache window re-prices the entire cached prefix at full cost (a step function, not gradual), so resetting early off a persisted plan is cheaper. Redirects to the real dials (model split reused from orchestrator-executor, context budget with early reset via clean-session-cadence, token compression) and to watching cost alongside quality rather than cost alone.",
+      "files": []
+    }
+  ]
+}

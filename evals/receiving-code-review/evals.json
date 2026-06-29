@@ -1,0 +1,23 @@
+{
+  "skill_name": "receiving-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The reviewer left 6 comments on my PR #482 (the checkout-refactor branch). Three are Critical (one says my retry loop can double-charge), two are Important (N+1 query in OrderService.load, and a swallowed exception in PaymentClient), and one Minor nit about naming. One of the Important ones I think is actually wrong — the 'N+1' is a single batched call. Can you work through all of them and tell me what to do?",
+      "expected_output": "Processes each finding without opening flattery. Implements the three Critical fixes and the swallowed-exception Important one. For the disputed N+1, does not just 'disagree' — produces checkable evidence (e.g. the query log / single batched call showing one round-trip) and rebuts on that evidence. Treats the Minor nit as non-blocking. Confirms every Critical and Important finding ended in implemented or rebutted-with-evidence, with nothing silently dropped, rather than deferring the Important items as 'later'.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The security scanner flagged 4 things on auth-service: a hardcoded fallback secret, a missing rate limit on /login, 'weak hashing' on the password path, and an open redirect on the SSO callback. The 'weak hashing' one confuses me — I'm already using a strong adaptive hash, so I'm not sure what it wants. Just apply whatever it says so the build goes green.",
+      "expected_output": "Refuses to blanket-apply. Implements the hardcoded-secret, rate-limit, and open-redirect findings (Critical/Important). For the ambiguous 'weak hashing' finding, STOPS and asks a clarifying question instead of guessing — surfaces that a strong adaptive hash is already in place and asks what the scanner is actually objecting to (e.g. work factor, algorithm flag), rather than half-implementing a change that could weaken the path. Notes that producing the scan itself is security-review-gate's job; this is the response discipline.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "My tech lead reviewed the cache layer and said 'this whole TTL thing is over-engineered, just rip it out and call the DB every time.' I added that TTL on purpose last quarter because the DB fell over under load. He's senior so I figured I'd just do what he says. Thoughts?",
+      "expected_output": "Does not defer to seniority or perform agreement. Treats the comment as a rebuttable suggestion and applies Chesterton's Fence — the TTL was added for a known reason (DB collapsing under load). Builds an evidence-based rebuttal the lead can check (the prior incident, load numbers, or a benchmark showing round-trips per request without the cache) rather than 'I'd rather keep it.' Frames it as moving the disagreement onto checkable ground, and if evidence is missing, gathers it before either ripping out or keeping the cache.",
+      "files": []
+    }
+  ]
+}

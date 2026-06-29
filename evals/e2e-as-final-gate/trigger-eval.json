@@ -1,0 +1,22 @@
+[
+  {"query": "before i mark this checkout flow done, how do i actually prove the whole purchase journey works end to end — not just that the unit tests pass", "should_trigger": true},
+  {"query": "the agent says the signup feature is complete but i don't trust it — units are green but does the real flow actually work", "should_trigger": true},
+  {"query": "i fixed a bug; how do i make sure my regression test actually catches it and isn't green either way", "should_trigger": true},
+  {"query": "set it up so the agent only marks the task done when the end-to-end suite is green, with no human checking", "should_trigger": true},
+  {"query": "we have a flow with no automated test yet — can an agent drive the browser to verify it, then turn that into a real test", "should_trigger": true},
+  {"query": "my e2e tests are flaky and i keep retrying until green — how do i make the suite a trustworthy gate again", "should_trigger": true},
+  {"query": "the agent keeps claiming the tests pass without running them this turn — how do i force it to show evidence", "should_trigger": true},
+  {"query": "what's the right final gate for a feature whose behavior spans the entire application before opening the PR", "should_trigger": true},
+  {"query": "i want the real user journey verified headless in CI as the contract before we ship", "should_trigger": true},
+  {"query": "this onboarding wizard crosses the whole app — type-check is green but i want proof the wired-together flow works", "should_trigger": true},
+  {"query": "review this PR for auth and injection vulnerabilities before merge", "should_trigger": false},
+  {"query": "set up the blocking hook plus CI that runs lint/type/unit and refuses to merge on failure", "should_trigger": false},
+  {"query": "write the unit tests first for this pure pricing function, red-green-refactor", "should_trigger": false},
+  {"query": "do a general code review of my refactor for readability and naming", "should_trigger": false},
+  {"query": "my checkout endpoint is slow under load, profile it and find the bottleneck", "should_trigger": false},
+  {"query": "the bug reproduces now — help me root-cause it", "should_trigger": false},
+  {"query": "decide between two architectures for the payments service", "should_trigger": false},
+  {"query": "trace each test back to its acceptance criterion in the backlog", "should_trigger": false},
+  {"query": "set up isolated worktrees so my parallel agents don't collide", "should_trigger": false},
+  {"query": "instrument the service with structured logs, metrics, and tracing for production", "should_trigger": false}
+]

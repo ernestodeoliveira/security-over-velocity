@@ -1,0 +1,22 @@
+[
+  {"query": "I need to grep through a massive monorepo to find all callers — how do I do that without trashing my main session's context?", "should_trigger": true},
+  {"query": "this task involves reading a ton of files and long logs; I don't want all that dumped into my working context", "should_trigger": true},
+  {"query": "delegate the exploration of this big unfamiliar repo to a subagent and have it return just a condensed map", "should_trigger": true},
+  {"query": "should I paste this 2000-line report into the prompt, or is there a better way to hand it to a subagent?", "should_trigger": true},
+  {"query": "the main session keeps getting polluted with huge file dumps — how do I keep only the plan and decisions in it?", "should_trigger": true},
+  {"query": "have a subagent verify this long diff in an isolated window and report back a short summary", "should_trigger": true},
+  {"query": "my controller agent keeps re-doing tasks it already finished after a compaction — how do I keep a progress file that survives?", "should_trigger": true},
+  {"query": "offload the heavy reading and research to isolated agents and keep my context lean", "should_trigger": true},
+  {"query": "checking these long test outputs is blowing up my context — can a subagent do it and summarize?", "should_trigger": true},
+  {"query": "i'm about to explore a huge codebase; how do I keep the noise out of the main thread?", "should_trigger": true},
+  {"query": "this feature is big — how do I split it into vertical slices and clean sessions?", "should_trigger": false},
+  {"query": "fan this independent work out across N parallel agents to cut wall-clock time", "should_trigger": false},
+  {"query": "hand the implementation to a cheap executor model and review on the strong one", "should_trigger": false},
+  {"query": "our long sessions cost too much — how do I reduce token spend?", "should_trigger": false},
+  {"query": "set up the five context-file layers for the repo", "should_trigger": false},
+  {"query": "give each agent its own worktree so they don't step on each other", "should_trigger": false},
+  {"query": "write the spec and AC for this change first", "should_trigger": false},
+  {"query": "build evals to tell if the agent is improving or regressing", "should_trigger": false},
+  {"query": "record this recurring mistake as a lesson for next time", "should_trigger": false},
+  {"query": "review this PR for security issues", "should_trigger": false}
+]

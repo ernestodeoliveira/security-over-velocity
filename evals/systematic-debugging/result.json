@@ -1,0 +1,188 @@
+{
+  "skill_name": "systematic-debugging",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when something breaks, errors, or behaves unexpectedly and the cause isn't yet known \u2014 a 500 that started after a deploy, a test gone red or flaky, 'works locally but fails in CI', a creeping memory leak, an intermittent heisenbug \u2014 before reaching for any change. The discipline drives a defect down to its actual cause and locks it behind a regression test that was red for the true reason and is now green, so the same failure can't slip back unseen. For building brand-new behavior test-first, use test-driven-development instead; for an active production outage where you stop the bleeding before you diagnose, mitigation leads and the root-cause hunt follows.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 10,
+    "failed": 10,
+    "pass_rate": 0.5
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 0,
+    "pass_rate": 0.0
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 1,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 369.5,
+  "results": [
+    {
+      "query": "the /orders endpoint started throwing 500s right after yesterday's deploy and i genuinely can't tell why \u2014 help me track it down",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "test_invoice_totals was green last week and now fails intermittently, no idea what changed, dig into it",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "users say the export button does nothing sometimes \u2014 it's weird, works fine on my machine. figure out what's actually happening",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "there's a NullPointerException in OrderService.calculateTax but only for international orders, find the actual root cause",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the app crashes on startup after i bumped node to 22, fix it properly so it can't come back",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "march dates are showing up as april for some users in the formatter, something's off \u2014 find the cause before patching",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the stripe webhook handler silently drops about every third event and i don't know why, help me reproduce and fix",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "ci keeps failing on the auth integration test but it passes locally every time, what's going on",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the redis cache returns stale data occasionally, track down why first then we'll patch",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "memory climbs in the worker process until it OOMs every few hours, find what's leaking",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "implement a retry wrapper for the http client \u2014 3 attempts, exponential backoff, then give up",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review this PR before i merge, about 150 lines adding csv export to the reports module",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the prod payment service is fully down right now and customers can't check out \u2014 what do we do",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and acceptance criteria for the new notifications feature before we estimate",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "this OrderProcessor class is a tangled mess, clean it up without changing what it does",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "add validation to the signup form so empty emails get rejected",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the dashboard feels sluggish on first load, profile it and bring the load time down",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i'm assuming getUser always returns a record before i build on it \u2014 verify that's actually true",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "give me two design approaches for the new caching layer with tradeoffs",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "document why we picked the queue-based design in an ADR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

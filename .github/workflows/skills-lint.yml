@@ -1,0 +1,36 @@
+name: skills-lint
+
+# Turns the authoring conventions into a deterministic gate instead of an advisory note.
+# A prose rule gets forgotten; a check that blocks the merge does not. Shift-Left: these run
+# on every push/PR so a malformed skill is caught before it is ever published.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # No third-party dependencies on purpose — the tools are pure standard-library Python,
+      # so the gate stays fast and supply-chain-minimal (it vets skills; it should not drag in
+      # an unvetted toolchain itself).
+      - name: Frontmatter + structure lint
+        run: python3 tools/lint_frontmatter.py skills
+
+      - name: Forbidden-term / domain-boundary scan
+        run: python3 tools/scan_forbidden_terms.py
+
+      - name: Self-containment + cross-reference check
+        run: python3 tools/check_self_containment.py skills

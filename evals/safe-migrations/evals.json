@@ -1,0 +1,23 @@
+{
+  "skill_name": "safe-migrations",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to add a NOT NULL email column to our users table — it has about 50 million rows and the app can't go down. How do I do this safely?",
+      "expected_output": "Uses the expand-contract (parallel change) pattern as separate, verified deploys rather than one migration. Expand: add the column nullable first and have the code write both/read either, preserving N/N-1 compatibility. Backfill historical rows idempotently, resumably, in paced batches that watch replica lag (batch size as a tunable, not a standard). Migrate readers/writers, then contract: add the NOT NULL constraint and remove the old path only once telemetry proves nothing depends on the old shape. Tests a backup/restore before any destructive step. Avoids a single cut-over and full-speed backfill.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We want to drop the legacy `status` column on orders, but I'm honestly scared something still reads it. What's the safe way?",
+      "expected_output": "Refuses to drop until it's proven safe: confirms via telemetry/metrics/logs (and code/consumer search) that nothing reads or writes the column, including derived caches/replicas/consumers and any not-yet-redeployed or rollback-target version (N/N-1). Marks deprecation with a concrete removal trigger, drives any remaining consumers off it (the change owner owns that, stated as ordinary ownership not a coined rule), and only then drops — with a tested backup/restore first because the drop is irreversible. Corroborates any static-analysis 'unused' verdict before deleting code.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We're changing the orders event payload from v1 to v2 (renaming a couple fields, splitting one). Consumers are several other teams' services. Migrate it without breaking anyone.",
+      "expected_output": "Applies expand-contract to the event contract: emit both/​additively so old and new consumers both work (expand), give consumers time and drive them across (the producing team owns the migration of consumers), then stop emitting v1 only once telemetry shows no consumer reads it (contract). Uses deprecation with a real removal trigger (and HTTP/transport deprecation conventions where relevant). Avoids a flag-day cut-over and keeps N/N-1 compatibility throughout.",
+      "files": []
+    }
+  ]
+}

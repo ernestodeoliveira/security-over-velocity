@@ -1,0 +1,22 @@
+[
+  {"query": "how do I tell whether my agent is actually getting better or worse when I change its prompts?", "should_trigger": true},
+  {"query": "I'm about to overhaul our skills and system prompt — how do I measure regressions before and after?", "should_trigger": true},
+  {"query": "build a set of golden tasks and a regression suite for our agent workflow", "should_trigger": true},
+  {"query": "score the agent's traces — its tool calls, handoffs, planner outputs — so I can see where it fails", "should_trigger": true},
+  {"query": "set up an LLM-as-judge on a sample of runs to grade quality, not just cost", "should_trigger": true},
+  {"query": "our failing production runs should become new eval cases — how do I wire that loop?", "should_trigger": true},
+  {"query": "I don't trust the agent's self-assessment; how do I measure its workflow objectively?", "should_trigger": true},
+  {"query": "the agent reviewed static code and claimed it cut latency by 30% — that's not measured, right? how should evals handle that?", "should_trigger": true},
+  {"query": "how do I evaluate whether my multi-agent pipeline improved after the refactor?", "should_trigger": true},
+  {"query": "create evals that run the same way locally, in CI, and against production traces", "should_trigger": true},
+  {"query": "write the failing unit test first for this pricing function before I implement it", "should_trigger": false},
+  {"query": "put our agent fleet on a dashboard and fire runs on a schedule", "should_trigger": false},
+  {"query": "review this pull request for correctness and architecture", "should_trigger": false},
+  {"query": "turn our rules into a CI gate that blocks the merge", "should_trigger": false},
+  {"query": "our token spend is too high — cut the cost", "should_trigger": false},
+  {"query": "delegate the heavy reading to a subagent", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria first", "should_trigger": false},
+  {"query": "run a security review on the diff", "should_trigger": false},
+  {"query": "record this recurring correction as a lesson", "should_trigger": false},
+  {"query": "break this big feature into clean session slices", "should_trigger": false}
+]

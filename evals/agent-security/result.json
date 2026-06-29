@@ -1,0 +1,188 @@
+{
+  "skill_name": "agent-security",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when adopting, installing, or running any external skill, tool, MCP, server, or dependency before its first run; when letting an agent write to its own memory, read untrusted external content, or run unattended; or when an autonomous run could leak data to an external channel \u2014 even if the source looks trustworthy. Protects the agent itself, not the application code.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 13,
+    "failed": 7,
+    "pass_rate": 0.65
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 3,
+    "pass_rate": 0.3
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 14,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 464.1,
+  "results": [
+    {
+      "query": "i found this cool MCP server on github that adds calendar tools to my agent, about to add it to my config \u2014 anything i should do first?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "my teammate sent me a skill folder to drop into ~/.claude/skills, is it safe to just use it?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we're giving the agent an API key and letting it run unattended overnight against our customer db \u2014 how do i make sure it doesn't leak our customer data?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "about to npm install a package called fast-csv-turbo that has like 3 stars and one maintainer, should i be worried before i run it?",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the agent reads web pages and follows links during research \u2014 how do i stop a malicious page from hijacking what it does?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "setting up an autonomous agent that can push to prod on a schedule, what guardrails do i need so it stays in scope and within budget?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "can i let the agent write to its own memory file automatically after each session?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we want the agent to connect to our internal Postgres and a Slack workspace \u2014 how do i scope those tools safely?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "downloaded a tool plugin from a random blog and want to try it in my agent setup",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "our bot posts to the public status page automatically and i'm worried it might include internal context or secrets",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "review this PR for SQL injection and XSS before i merge it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is my /orders/:id endpoint vulnerable to broken access control? users might read other users' orders",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "can you review my code for readability and naming before i merge the caching change?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "help me write a skill that vets dependencies for my team",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our checkout service got slow this week, can you profile it and find the bottleneck?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the prod payments API is down and customers can't pay, what do i do",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "bump our app dependencies to latest and run the SCA scan on the resulting diff before the PR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write onboarding documentation for our new-hire process",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the database schema for the orders table",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "explain in theory how indirect prompt injection works, i'm just curious",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

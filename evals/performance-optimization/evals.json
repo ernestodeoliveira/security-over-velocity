@@ -1,0 +1,23 @@
+{
+  "skill_name": "performance-optimization",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our marketing landing page is slow — field LCP is around 4.2s and people bounce. Make it fast.",
+      "expected_output": "Measures the current LCP (and related Core Web Vitals) from field/production-like data as a baseline before changing anything, rather than guessing. Identifies the actual LCP contributor from a profile/trace (e.g. render-blocking resource, large image, slow TTFB) instead of optimizing a suspect. Fixes that cause, then re-measures and shows LCP moved toward the ≤2.5s 'good' threshold (at the 75th percentile) with before/after field evidence, confirming no other vital regressed. Locks a budget in CI so it can't regress. Treats Lighthouse as diagnostic, not proof.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The /search API p95 jumped from 180ms to 1.5s after last sprint. Figure out why and bring it back down, and make sure it can't creep back.",
+      "expected_output": "Establishes the p95 baseline under production-like load (using the tail percentile, not the average), profiles/traces the endpoint to find the real bottleneck (e.g. an N+1 query, a missing index, an added synchronous call), and fixes that cause. Verifies p95 dropped with before/after evidence and no regression elsewhere. Adds a CI performance budget (e.g. p95 threshold) so a future regression fails the build. Avoids optimizing an unprofiled suspect and avoids reporting an average instead of p95.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our JS bundle is 900KB gzipped and first load is painful on mobile. Trim it down and keep it from growing again.",
+      "expected_output": "Measures the current bundle composition before cutting (e.g. bundle analyzer) to find what actually dominates the weight, rather than removing at random. Targets the largest real contributors, verifies the gzipped size dropped with before/after numbers, and confirms the change didn't regress runtime metrics like LCP/INP. Locks an example bundle-size budget (clearly framed as a calibrated example, e.g. ≤200KB gz) into CI so the bundle can't balloon again. Does not present a local-only or lab-only improvement as the win.",
+      "files": []
+    }
+  ]
+}

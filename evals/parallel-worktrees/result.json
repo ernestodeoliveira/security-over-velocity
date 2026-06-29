@@ -1,0 +1,188 @@
+{
+  "skill_name": "parallel-worktrees",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when more than one agent (or more than one stream of work) will write to the same repository at the same time, before any of them starts editing \u2014 the prerequisite for real parallelism, not a nicety. It gives each agent its own working directory and branch (separate filesystems over one shared history) so their edits never collide in a shared staging area, and the streams integrate later through ordinary merges. For deciding what independent work to fan out in the first place, use parallel-orchestration.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 14,
+    "failed": 6,
+    "pass_rate": 0.7
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 4,
+    "pass_rate": 0.4
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 14,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 383.0,
+  "results": [
+    {
+      "query": "i've got 4 agents about to work on the same repo at once \u2014 how do i stop them stepping on each other's edits",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "two coding agents keep hitting 'fatal: Unable to create .git/index.lock: File exists' when they run at the same time in my checkout",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i want each parallel agent to have its own branch and filesystem and merge back cleanly later",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "running multiple agent sessions on one repo and one keeps switching branches under the other \u2014 how do i isolate them",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "what's the right git setup for parallel agentic development on a single codebase",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "my agents share a working directory and the staging area is a constant mess \u2014 fix the setup",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i need many isolated working copies of this repo that still share one history, then merge them in",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "give each of my workers an isolated place to write so their edits don't collide before integration",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we run a fleet of agents writing to the same service repo simultaneously \u2014 how do we keep the history sane and integrate at the end",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "before i fan three feature builds out concurrently in this project, how do i make sure they don't conflict in the same index",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "decide which independent parts of this big task to fan out across agents",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "make a full throwaway clone of the repo for an experiment",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "split planning and implementation across two model tiers for this change",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "help me resolve this nasty merge conflict in package.json",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the CI pipeline that blocks merges until tests pass",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "i'm exploring an unfamiliar repo and want the heavy reading kept off my main context",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "schedule an unattended nightly agent run on a budget",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "how do i squash my commits before opening the PR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "verify the checkout flow end to end before i ship",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "tune my spend on this long multi-agent session without losing quality",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

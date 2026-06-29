@@ -1,0 +1,23 @@
+{
+  "skill_name": "code-simplification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "src/orders/OrderProcessor.ts has grown to ~600 lines of deeply nested conditionals and a few helper methods nobody seems to call. Before I add the new split-shipment feature, please clean it up so it's workable.",
+      "expected_output": "Treats it as behavior-preserving simplification, not a rewrite. Runs the existing tests first and adds characterization tests where coverage is thin to pin current behavior. Reconstructs why the seemingly-unused helpers exist (history/callers/reflection/flags) before removing anything (Chesterton's Fence), drops genuinely speculative generality (YAGNI), flattens nesting and clarifies names, and keeps the suite green throughout. Does NOT add the split-shipment feature in the same change, and produces a small isolated commit containing only the simplification. Explicitly separates simplification from behavior change.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We have nearly-identical validation logic copy-pasted across five Express route handlers. Consolidate it.",
+      "expected_output": "Before extracting a shared validator, checks whether the five copies are genuinely the same thing or are coincidentally similar and meant to diverge (per-route rules, experiment arms). Consolidates only the true duplication into one well-named path, preserves behavior with the test suite green before and after (adding tests if missing), and keeps it a small isolated commit. Avoids prematurely coupling handlers that should stay independent, and avoids mixing in any behavior tweak.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "This auth middleware has three layers of wrapper functions that all look like they do almost the same thing. Simplify it without breaking anything.",
+      "expected_output": "Reads each wrapper layer and reconstructs its purpose (e.g. one may handle a rare error path, a flag, or a reflective call) before collapsing layers, rather than deleting on the assumption they're redundant. Establishes a green test baseline first, makes small behavior-preserving steps keeping tests green between each, and confirms identical behavior afterward. Flags anything whose reason can't be determined instead of removing it blind. Delivers a small, revertible, simplification-only commit.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "solution-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need to add rate limiting to the public /v1/search endpoint before the launch on Friday. I was just going to drop an in-memory counter in the request handler since that's the fastest. Ticket PLAT-318. Can you plan this out?",
+      "expected_output": "Treats this as a non-trivial change and produces a solution-design pass rather than jumping to the in-memory counter. Generates 2-3 viable approaches (e.g. in-process counter, a shared store / sliding-window limiter, an edge/gateway limiter) and compares them on simplicity, maintainability, blast radius, reversibility, and cost. Flags that an in-memory counter is correct only for a single instance and breaks under horizontal scaling (a blast-radius / reversibility concern). Picks the best fit for the actual requirement and records the choice plus the rejected options and why in the plan. If the in-memory approach is chosen to hit Friday, frames it as conscious, prudent technical debt with a named owner and a concrete removal trigger (e.g. 'replace before second instance is deployed'), not a silent default. Defers to spec-driven-development for turning the chosen behavior into acceptance criteria.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm about to refactor our notification sending. While I'm in there I want to build a full pluggable provider abstraction with a strategy interface so we can swap SMS/email/push/webhook later. We only send email today. Sound good before I start?",
+      "expected_output": "Recognizes the over-engineering / gold-plating risk and applies YAGNI: only email is a real requirement today, so the multi-provider strategy framework is speculative. Generates alternatives ranging from the minimal change (a clean email-sending function) to the proposed full abstraction, and weighs them on cost and maintainability against the real need. Recommends the simplest design that fits the current requirement while keeping the seam cheap to extend later, and records the reasoning. Notes that reversibility is high here (a two-way door), so building the abstraction speculatively spends today's budget for a future that may not arrive. Does not pad the plan with strawman alternatives.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Planning the data model change for multi-tenant support in TENANT-42. The obvious move is a tenant_id column on every table, but I've also seen schema-per-tenant and separate-DB-per-tenant. Help me decide before I write the migration.",
+      "expected_output": "Runs the full solution-design procedure on a genuinely consequential, hard-to-reverse choice. Lays out the three viable approaches (shared schema with tenant_id, schema-per-tenant, database-per-tenant) and compares them on simplicity, maintainability, blast radius, reversibility, and cost — explicitly flagging this as close to a one-way door that earns deliberate analysis rather than minutes. Picks the best fit for the stated scale and isolation requirements and records the alternatives, axes, and justification so it can be promoted to an ADR. Hands off acceptance-criteria authoring to spec-driven-development.",
+      "files": []
+    }
+  ]
+}

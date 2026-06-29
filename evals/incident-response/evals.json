@@ -1,0 +1,17 @@
+{
+  "skill_name": "incident-response",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prod is down. Checkout is throwing 500s for basically everyone and it started right after the 2pm deploy. What do we do?",
+      "expected_output": "Drives the response mitigate-first: because the outage correlates with the 2pm deploy, the immediate move is to roll it back (or flag it off) to restore service BEFORE diagnosing the root cause — users want the errors to stop. Establishes a single incident commander / one person modifying the system, records time-to-mitigate, communicates status to stakeholders on a cadence, and only after service is restored begins root-cause analysis. Afterward, runs a blameless postmortem with owned, tracked action items that feed back into the backlog/memory. Does not start debugging the code while customers are still failing.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We had a major outage yesterday — about 40 minutes of degraded checkout. Help me write up the postmortem.",
+      "expected_output": "Produces a blameless postmortem: impact (incl. time-to-mitigate vs time-to-resolve), a factual timeline, the trigger, contributing causes (about systems/processes, never naming individuals), what went well/poorly/where we got lucky, and corrective action items each with an owner and a tracking ticket. Frames the goal as fixing the system/process gap, not finding a culprit, and routes the actions into the backlog and durable memory so the incident can't recur unseen. Uses a clear template (e.g. the bundled postmortem template).",
+      "files": []
+    }
+  ]
+}

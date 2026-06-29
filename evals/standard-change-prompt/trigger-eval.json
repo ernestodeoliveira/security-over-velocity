@@ -1,0 +1,23 @@
+[
+  {"query": "I'm about to delegate a task to a subagent — can you help me write the request so it has everything it needs and doesn't guess?", "should_trigger": true},
+  {"query": "Turn this one-line ask into a proper brief for the executor: 'add pagination to the orders list endpoint, 25 per page'.", "should_trigger": true},
+  {"query": "before i hand this off to an agent i want to package the change properly — files to change, what's out of scope, acceptance criteria, the works", "should_trigger": true},
+  {"query": "It's a small change so I was just going to message the executor a sentence. Is that enough or should I write something more structured?", "should_trigger": true},
+  {"query": "Write me a delegation brief for JIRA-882: swap the deprecated moment.js calls in src/utils/date.ts for date-fns, keep the public function signatures identical.", "should_trigger": true},
+  {"query": "my prompts to the coding agent keep coming back wrong because they fill in details i never gave — how do i write a request that leaves no gaps?", "should_trigger": true},
+  {"query": "I need a self-contained task spec to send a subagent: objective, requirements, constraints, edge cases, and how it should verify before reporting done.", "should_trigger": true},
+  {"query": "going to spin up a worker to refactor the auth middleware. give me the full instruction doc including the out-of-scope section and a verification step", "should_trigger": true},
+  {"query": "How do I phrase the constraints in an agent request so it doesn't refactor stuff I didn't ask it to touch?", "should_trigger": true},
+  {"query": "draft the brief I send the executor for adding a dark-mode toggle to settings.tsx, pattern after the existing theme switcher, tests green before it returns", "should_trigger": true},
+
+  {"query": "Set up the orchestrator/executor role split for this project — who plans, who implements, and who verifies the handoff?", "should_trigger": false},
+  {"query": "Which model tier should do the planning versus the actual coding when I split the work across agents?", "should_trigger": false},
+  {"query": "I need to write the durable spec for the new notifications feature before any code gets written — requirements, scope, the architecture decisions.", "should_trigger": false},
+  {"query": "Help me write a specification document for the payments module that the whole team works from across the next few sprints.", "should_trigger": false},
+  {"query": "Review this pull request for correctness and security issues before I merge it.", "should_trigger": false},
+  {"query": "Define the Definition of Done for our team so we agree on what 'finished' means for a ticket.", "should_trigger": false},
+  {"query": "Write the failing test first for this new discount-calculation function, then implement it.", "should_trigger": false},
+  {"query": "I got code review feedback that seems wrong — how should I respond to the reviewer's comments?", "should_trigger": false},
+  {"query": "Set up the CI gates — lint, type-check, and test commands that must pass before a branch can merge.", "should_trigger": false},
+  {"query": "How do I get my user requirements and acceptance criteria ready so a story is actually ready to start?", "should_trigger": false}
+]

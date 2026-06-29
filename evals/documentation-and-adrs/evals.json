@@ -1,0 +1,23 @@
+{
+  "skill_name": "documentation-and-adrs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We just decided to move our notifications service from synchronous HTTP calls to a queue-based async design. We weighed polling and a webhook approach too. Capture this properly so the team stops re-debating it.",
+      "expected_output": "Writes a short ADR (one decision, ~1-2 pages) with Status, Context (the forces: load, coupling, reliability), the Decision (queue-based async) stated with its why, a Considered options section listing the polling and webhook alternatives each with why it was rejected, and Consequences. Emphasizes the why over the what, includes the rejected alternatives (the most valuable part), and stores it in version control (e.g. docs/adr/). Does not just describe what was built.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Last year we wrote ADR-0007 choosing server-side rendering. We're now switching to client-side rendering for the app shell. Update our decision records.",
+      "expected_output": "Does NOT delete or rewrite ADR-0007's conclusion. Writes a NEW ADR for the client-side rendering decision (with context, the decision, considered options including why SSR no longer fits, and consequences), and flips ADR-0007's status to 'Superseded by ADR-XXXX' with a forward link, preserving the original reasoning and the trail. Keeps surrounding docs coherent. Treats the accepted ADR as immutable except for the status/link update.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm choosing PostgreSQL over our usual document store for the new billing service because we need strong transactional integrity (ACID semantics). Write it up.",
+      "expected_output": "Produces an ADR capturing the why (need for ACID/transactional integrity in billing) as the Context and Decision rationale, lists the document-store alternative (and any others considered) with the reason it was rejected, and records consequences/tradeoffs (e.g. ops familiarity, schema rigidity). Avoids restating implementation details the code shows, keeps it short and version-controlled, and frames the rejected option explicitly.",
+      "files": []
+    }
+  ]
+}

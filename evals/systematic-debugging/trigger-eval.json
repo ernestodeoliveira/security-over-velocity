@@ -1,0 +1,22 @@
+[
+  {"query": "the /orders endpoint started throwing 500s right after yesterday's deploy and i genuinely can't tell why — help me track it down", "should_trigger": true},
+  {"query": "test_invoice_totals was green last week and now fails intermittently, no idea what changed, dig into it", "should_trigger": true},
+  {"query": "users say the export button does nothing sometimes — it's weird, works fine on my machine. figure out what's actually happening", "should_trigger": true},
+  {"query": "there's a NullPointerException in OrderService.calculateTax but only for international orders, find the actual root cause", "should_trigger": true},
+  {"query": "the app crashes on startup after i bumped node to 22, fix it properly so it can't come back", "should_trigger": true},
+  {"query": "march dates are showing up as april for some users in the formatter, something's off — find the cause before patching", "should_trigger": true},
+  {"query": "the stripe webhook handler silently drops about every third event and i don't know why, help me reproduce and fix", "should_trigger": true},
+  {"query": "ci keeps failing on the auth integration test but it passes locally every time, what's going on", "should_trigger": true},
+  {"query": "the redis cache returns stale data occasionally, track down why first then we'll patch", "should_trigger": true},
+  {"query": "memory climbs in the worker process until it OOMs every few hours, find what's leaking", "should_trigger": true},
+  {"query": "implement a retry wrapper for the http client — 3 attempts, exponential backoff, then give up", "should_trigger": false},
+  {"query": "review this PR before i merge, about 150 lines adding csv export to the reports module", "should_trigger": false},
+  {"query": "the prod payment service is fully down right now and customers can't check out — what do we do", "should_trigger": false},
+  {"query": "write the spec and acceptance criteria for the new notifications feature before we estimate", "should_trigger": false},
+  {"query": "this OrderProcessor class is a tangled mess, clean it up without changing what it does", "should_trigger": false},
+  {"query": "add validation to the signup form so empty emails get rejected", "should_trigger": false},
+  {"query": "the dashboard feels sluggish on first load, profile it and bring the load time down", "should_trigger": false},
+  {"query": "i'm assuming getUser always returns a record before i build on it — verify that's actually true", "should_trigger": false},
+  {"query": "give me two design approaches for the new caching layer with tradeoffs", "should_trigger": false},
+  {"query": "document why we picked the queue-based design in an ADR", "should_trigger": false}
+]

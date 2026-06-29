@@ -1,0 +1,23 @@
+{
+  "skill_name": "api-and-interface-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're adding a /v2/payments REST endpoint that partners will integrate against. Help me design the request and response contract so we don't box ourselves in.",
+      "expected_output": "Designs the contract first — explicit request/response/error shapes and invariants — before implementation. Keeps the observable surface minimal and maps an explicit response schema rather than leaking internal/storage models (invoking Hyrum's Law: at scale every observable behavior becomes a dependency). Plans for evolution via additive, backward-compatible change and versioning, documents commitments and any deprecations with a concrete removal trigger, and specifies contract tests (ideally consumer-driven) that fail CI when the documented behavior changes. Frames the design for the partner consumers, not the implementation's convenience.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need to add a `discountCode` field to the existing /orders API response. A bunch of partner clients already consume this endpoint. How should I do it?",
+      "expected_output": "Treats adding the field as an additive, backward-compatible change so existing clients keep working without modification — does not remove, rename, or restructure existing fields (which would break consumers under Hyrum's Law and require a version bump/deprecation window). Confirms the new field is optional/non-breaking, adds it to the documented contract, and extends contract tests to cover it. Avoids any unversioned breaking change.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our internal `ReportBuilder` module's interface is messy and I want to redesign it. It's internal, but three other teams import it directly.",
+      "expected_output": "Rejects the 'it's internal so design can be loose' assumption — because other teams depend on it, it is effectively a public contract. Designs a minimal, intentional interface (inputs/outputs/errors), minimizes the exposed surface, and evolves it additively or via an explicit new version with a deprecation path for the old one (so the three consuming teams aren't broken in lockstep). Covers the interface with tests and documents the deprecation with a removal trigger. Treats the redesign as a contract change for its callers.",
+      "files": []
+    }
+  ]
+}

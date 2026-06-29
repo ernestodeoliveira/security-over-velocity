@@ -1,0 +1,22 @@
+[
+  {"query": "help me write a proper commit message — i added oauth login and also refactored the session store in the same change", "should_trigger": true},
+  {"query": "something broke between v2.1 and v2.3 and i can't tell which change did it, find the exact commit", "should_trigger": true},
+  {"query": "i've got 8 messy WIP commits, help me make them atomic and conventional before i open the PR", "should_trigger": true},
+  {"query": "what version number should this release be? we added a new endpoint but didn't break anything existing", "should_trigger": true},
+  {"query": "set up our commit convention so we get automatic changelogs and version bumps", "should_trigger": true},
+  {"query": "i've been on this feature branch for three weeks, how do i integrate without a merge nightmare", "should_trigger": true},
+  {"query": "tag this release and bump the version — we removed a deprecated api in it", "should_trigger": true},
+  {"query": "write the commit message, it's a breaking change to the public config file format", "should_trigger": true},
+  {"query": "bisect to find where the checkout test started failing", "should_trigger": true},
+  {"query": "split this one giant commit into logical, revertible pieces", "should_trigger": true},
+  {"query": "find why the app crashes on startup after the node bump", "should_trigger": false},
+  {"query": "implement the new tiered-pricing feature", "should_trigger": false},
+  {"query": "review my PR before i merge", "should_trigger": false},
+  {"query": "design how we version the public users api contract for v2", "should_trigger": false},
+  {"query": "document why we chose the hexagonal architecture in an ADR", "should_trigger": false},
+  {"query": "the deploy to prod just failed, roll it back", "should_trigger": false},
+  {"query": "simplify this tangled middleware without changing behavior", "should_trigger": false},
+  {"query": "optimize the slow orders endpoint", "should_trigger": false},
+  {"query": "write the spec for the new billing flow", "should_trigger": false},
+  {"query": "migrate the schema to add a column using expand and contract, no downtime", "should_trigger": false}
+]

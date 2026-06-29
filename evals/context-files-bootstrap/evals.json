@@ -1,0 +1,17 @@
+{
+  "skill_name": "context-files-bootstrap",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're starting a new service (repo: acme/billing-api) and our coding agent keeps reinventing patterns and ignoring our conventions halfway through a session. Set up the project's context properly so it knows the architecture, the product goals, and our standards — and so our Definition of Done isn't something it only finds if it happens to open the wiki.",
+      "expected_output": "Establishes the five purpose-separated context layers — (1) always-loaded agent rules (AGENTS.md/CLAUDE.md + a short constitution of immutable principles), (2) product (vision/PRD/roadmap), (3) architecture (ARCHITECTURE.md + ADRs + contracts), (4) execution (spec/plan/tasks), (5) quality & conventions (CONVENTIONS/TESTING/SECURITY/GLOSSARY) — and keeps layer 1 lean. Places the Definition of Done and the quality-gate list inside the always-loaded rules file (not only in docs), paired with the deterministic lock that enforces it, because an on-demand gate is advisory and gets skipped. Links the layers into a chain (spec traces to a requirement, architecture to a goal). Anchors the design in progressive disclosure — always-loaded rules vs on-demand layers. Defers the wording of individual rules to writing-rules and the DoD checklist to definition-of-done.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our CLAUDE.md has grown to ~700 lines — every past decision and micro-preference got dumped in it — and now the agent seems to ignore half of it, including the rules that actually matter. Help me fix how our context is organized.",
+      "expected_output": "Diagnoses the bloated always-loaded rules file as the problem: a file paid for on every turn that has grown large trains the agent to skim past the hard rules and burns context. Restricts layer 1 to identity, the immutable constitution, the hard constraints, and the DoD/gate list; pushes every micro-decision down into architecture decision records (docs/adr/) or the spec (the on-demand layers). Reorganizes the rest into the five layers, links them into a chain, and sets a refresh cadence. Marks superseded decisions SUPERSEDED with a link rather than deleting them so the rejected-alternatives history survives. Grounds the fix in progressive disclosure (always-loaded vs on-demand).",
+      "files": []
+    }
+  ]
+}

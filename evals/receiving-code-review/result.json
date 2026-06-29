@@ -1,0 +1,188 @@
+{
+  "skill_name": "receiving-code-review",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when receiving code-review or security-review feedback, automated or human \u2014 even when you agree at first glance, even when the reviewer is more senior. It is the receiving discipline that processes each finding with technical rigor instead of flattery or reflexive acceptance, treating every comment as a rebuttable suggestion rather than a command; for producing that review in the first place use code-review-gate (general) or security-review-gate (security).",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 10,
+    "failed": 10,
+    "pass_rate": 0.5
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 0,
+    "pass_rate": 0.0
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 2,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 511.8,
+  "results": [
+    {
+      "query": "The reviewer left 8 comments on my PR \u2014 3 Critical, 4 Important, 1 nit. Walk me through how to respond to each one instead of just accepting everything.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "My tech lead says my caching layer is over-engineered and wants me to rip it out, but I added it for a reason last quarter. He's senior so I was just going to do it. How should I handle that?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the security scanner flagged 5 findings on auth-service and i was just gonna apply all of them to get the build green. is that the right move?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "I keep replying 'great catch, you're absolutely right!' to every code review comment and then changing the code. is that bad?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Got code review feedback I think is technically wrong for our codebase. How do I push back on a reviewer comment without it turning into a fight?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "There are 2 Critical and 3 Important review findings. Can I just fix the Criticals now and put the Important ones in the backlog for later?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "A reviewer comment is ambiguous \u2014 I can't tell which of two fixes they want. Should I just guess and implement my best read of it?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the bot reviewer and a human reviewer both left comments on PR #1204 and some of them contradict our existing call sites. how do i work through these properly?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "I disagree with a review finding but all I've got is 'I prefer it my way.' How do I respond so the better answer wins instead of whoever's more senior?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Reviewer asked why I removed the retry guard \u2014 I removed it because the comment said it looked redundant. Now I'm not sure it was. How should I have handled that feedback?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "I'm about to merge the checkout-refactor branch \u2014 can you do the general code review across correctness, readability, architecture, security and performance before I do?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Run a dedicated security review against the OWASP Top 10 on my new auth endpoints before this ships.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Produce the review comments for this PR \u2014 flag the Critical and Important issues and classify each finding by severity.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Write me a vulnerability scan checklist for the SSO callback so I can find the open-redirect and injection risks.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "How do I write respectful, constructive review feedback as the reviewer so the author doesn't get defensive?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I'm the reviewer on a 1,400-line PR \u2014 how big should a review be and should I ask the author to split it?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Set up the merge gate so the build blocks on any open Critical or Important finding for this repo.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Help me write the acceptance criteria and Definition of Ready for the checkout-refactor ticket before we start coding.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Design the solution for the new caching layer \u2014 compare TTL vs write-through and document the tradeoff.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Do a fresh-context review of code I wrote myself and apply the anti-hack lens for over-build and silent shortcuts.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

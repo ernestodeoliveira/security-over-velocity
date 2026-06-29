@@ -1,0 +1,22 @@
+[
+  {"query": "i found this cool MCP server on github that adds calendar tools to my agent, about to add it to my config — anything i should do first?", "should_trigger": true},
+  {"query": "my teammate sent me a skill folder to drop into ~/.claude/skills, is it safe to just use it?", "should_trigger": true},
+  {"query": "we're giving the agent an API key and letting it run unattended overnight against our customer db — how do i make sure it doesn't leak our customer data?", "should_trigger": true},
+  {"query": "about to npm install a package called fast-csv-turbo that has like 3 stars and one maintainer, should i be worried before i run it?", "should_trigger": true},
+  {"query": "the agent reads web pages and follows links during research — how do i stop a malicious page from hijacking what it does?", "should_trigger": true},
+  {"query": "setting up an autonomous agent that can push to prod on a schedule, what guardrails do i need so it stays in scope and within budget?", "should_trigger": true},
+  {"query": "can i let the agent write to its own memory file automatically after each session?", "should_trigger": true},
+  {"query": "we want the agent to connect to our internal Postgres and a Slack workspace — how do i scope those tools safely?", "should_trigger": true},
+  {"query": "downloaded a tool plugin from a random blog and want to try it in my agent setup", "should_trigger": true},
+  {"query": "our bot posts to the public status page automatically and i'm worried it might include internal context or secrets", "should_trigger": true},
+  {"query": "review this PR for SQL injection and XSS before i merge it", "should_trigger": false},
+  {"query": "is my /orders/:id endpoint vulnerable to broken access control? users might read other users' orders", "should_trigger": false},
+  {"query": "can you review my code for readability and naming before i merge the caching change?", "should_trigger": false},
+  {"query": "help me write a skill that vets dependencies for my team", "should_trigger": false},
+  {"query": "our checkout service got slow this week, can you profile it and find the bottleneck?", "should_trigger": false},
+  {"query": "the prod payments API is down and customers can't pay, what do i do", "should_trigger": false},
+  {"query": "bump our app dependencies to latest and run the SCA scan on the resulting diff before the PR", "should_trigger": false},
+  {"query": "write onboarding documentation for our new-hire process", "should_trigger": false},
+  {"query": "design the database schema for the orders table", "should_trigger": false},
+  {"query": "explain in theory how indirect prompt injection works, i'm just curious", "should_trigger": false}
+]

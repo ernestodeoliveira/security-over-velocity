@@ -1,0 +1,17 @@
+{
+  "skill_name": "writing-rules",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our team's coding guideline is basically 'follow best practices and write clean code.' Nobody agrees on what it means and the agent ignores it. I keep re-typing the same corrections into prompts — 'use real types not any', 'return early instead of nesting', 'no console.log in prod'. Help me turn this into actual rules.",
+      "expected_output": "Rewrites each vague guideline into a concrete, checkable rule (specific > vague): not 'follow best practices' but 'use specific types; `any` is forbidden', 'prefer an early return over deep nesting', 'no console.log in production code — use the logger'. Frames each positively with the alternative named (positive > negative), keeping a bare negative only as a hard boundary. Distills them once into a central CONVENTIONS.md (codify once) instead of repeating them across prompts, and points each at a deterministic linter/type-checker lock — deferring the hook/CI machinery to deterministic-gates. Notes that needing to re-type a rule is the signal the lock is missing, and that a warning-only gate is still advisory.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to write the import-ordering and error-handling conventions for our TypeScript repo so they're actually enforced, not just documented in a wiki page everyone ignores.",
+      "expected_output": "Authors concrete, positively-framed rules (e.g., 'import order is stdlib, third-party, local — enforced by the import sorter'; 'wrap fallible I/O in a Result/try and surface a typed error — never swallow it'), distilled once into the conventions file. Insists the rules be lockable by a tool and wired to the linter/type-checker so a violation fails the build, not just warns — handing the blocking hook/CI construction to deterministic-gates. Rejects abstract phrasings that can't be encoded, and removes the rule from per-prompt boilerplate once it is locked.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "skill_name": "orchestrator-executor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to add rate limiting to the three public endpoints in services/api/handlers.py (search, export, and webhook-ingest). Don't write all of this yourself — I want you to act as the orchestrator: plan it, hand the actual implementation off to a cheaper executor agent, and you do the review. Keep your costs sane.",
+      "expected_output": "Takes the orchestrator role on the most capable tier and does NOT edit handlers.py directly. Decomposes into delegable units (one per endpoint, plus shared limiter setup) each with a verifiable check (e.g. a test asserting a 429 after N requests, or a command that exits clean). Delegates each unit to the cheaper executor tier via a precise, self-contained brief (standard-change-prompt) containing context, the exact change, and the check. Runs implementation on the cheap tier; reviews the returned diff on the strong model, confirming each check passed and the change matches the request. Returns failed units with a sharper brief rather than patching them. Surfaces the orchestrator-executor exit-gate checklist.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "make this change: rename the column user_id to account_id across the orders table migration and the OrderRepository, and update the two failing queries in reports/monthly.sql",
+      "expected_output": "Even though the user only said 'make this change' and never mentioned a model split, recognizes this as delegated implementation and applies the role + model split. Plans and decomposes (migration, repository, the two queries) on the capable tier, attaches a verifiable check to each unit, delegates the typing to the cheaper executor via a self-contained brief, and verifies the diff on the strong tier — without the orchestrator editing the files itself. Loops back on any unit whose check fails.",
+      "expected_output_note": "Implicit case: skill should fire without the user naming it.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We're spinning up a fleet of coding agents to burn down the backlog of small refactor tickets. I want one lead agent coordinating and the cheaper agents doing the edits. How should I structure who does what so the quality doesn't tank and I'm not paying frontier prices for boilerplate?",
+      "expected_output": "Defines the orchestrator/executor role split as the structure: lead agent (most capable tier) plans, decomposes, delegates with a precise checked brief, and verifies; cheaper executor agents implement against the brief. Stresses the load-bearing conditions — a precise plan AND a verifiable check per ticket, the reviewer kept on the strong tier, and the orchestrator never editing code (read-only to verify). Notes that fanning the delegation out in parallel is the scale-out of this loop (parallel-orchestration) and that spend-tuning defers to this split.",
+      "files": []
+    }
+  ]
+}

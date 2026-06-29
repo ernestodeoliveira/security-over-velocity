@@ -1,0 +1,188 @@
+{
+  "skill_name": "clean-session-cadence",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when a task is big enough to tempt a single big-bang build, or when the context window starts to fill and the agent's output begins to drift \u2014 even when no one asks for a clean session or a particular cycle. It works the task in thin vertical slices with the plan persisted as a durable artifact, so a bad output is cheap to discard and the working window stays lean across separate sessions; for pushing the read-heavy and verification work into isolated windows so the main context stays clean, use subagent-context-hygiene.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 13,
+    "failed": 7,
+    "pass_rate": 0.65
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 3,
+    "pass_rate": 0.3
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 13,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 394.5,
+  "results": [
+    {
+      "query": "this feature is huge and I'm tempted to have the agent build it all in one go \u2014 how should I break the work and run the sessions?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "my context window keeps filling up and the agent gets dumber by the end \u2014 how do I keep sessions clean?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "should I plan in one session and implement in a separate one? how do I carry the plan across?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "break this epic into vertical slices and keep the plan as a durable artifact the next session can pick up",
+      "should_trigger": true,
+      "trigger_rate": 1.0,
+      "triggers": 3,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the agent's output went bad after a long session and I lost the thread \u2014 how do I make a bad run cheap to throw away?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "how do I keep the context window from getting too full during a long build?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "persist the plan to disk and compact the status back into it between sessions so nothing gets lost",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i keep doing one giant session per feature and it drifts \u2014 what's a cleaner cadence?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we burned a whole session and the work was wrong; how do I structure this so each slice is small and recoverable?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i want to do research, then planning, then implementation in clean separate passes \u2014 how do i set that up?",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "this task needs reading 40 files \u2014 delegate that to a subagent and just return a condensed summary to me",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "our long agent runs are costing too much money \u2014 how do I bring the spend down?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "split this independent work across several agents running in parallel to finish faster",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and acceptance criteria before we start coding this",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "delegate the implementation to a cheaper executor model and keep planning on the strong one",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the project's context and rules files so the agent knows our conventions",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "give each parallel agent its own git worktree so they don't collide",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "record this correction as a lesson so the agent stops repeating it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write a failing test first for this function, TDD style",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "run the security review on the pending diff",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

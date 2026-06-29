@@ -1,0 +1,188 @@
+{
+  "skill_name": "incident-response",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when production is actively broken or degrading \u2014 an alert firing, error rates climbing, a customer-visible outage, or the user just says it 'went down', 'is on fire', or 'broke in prod' \u2014 and the job is to drive the response, not to write more code. It carries the incident from detection through a single commander, mitigation-first (roll back, flag off, or reroute to stop the bleeding before the root cause is known), steady status updates, and a blameless postmortem whose owned action items return to the backlog and the durable memory so it can't recur. Reaching for the rollback or flag here is mitigation; designing that flag and canary up front is safe-rollout, instrumenting the alerts that surface this is production-observability, and the unhurried root-cause hunt afterward is systematic-debugging.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 12,
+    "failed": 8,
+    "pass_rate": 0.6
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 2,
+    "pass_rate": 0.2
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 11,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 361.0,
+  "results": [
+    {
+      "query": "prod is down, customers can't check out, error rate is 80% \u2014 help",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we just got paged, the api is returning 500s for everyone",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the site is on fire right after the last deploy, what do we do",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "everything's timing out in production right now and users are furious",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the payment service broke in prod ten minutes ago, walk me through the response",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "our db is maxed out and the app is unresponsive, this is an outage",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we had a major outage yesterday, help me write the postmortem",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "checkout has been throwing errors for a chunk of users since the 2pm release",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "production latency just spiked 10x and alerts are firing everywhere",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the third-party auth provider is down and login is broken for everyone right now",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "set up the alerts and dashboards so we'd catch an outage like this next time",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the feature-flag rollout and canary for the new checkout so we can revert fast",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "this test fails intermittently about 1 in 20 runs, find the root cause",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the report endpoint is slow under heavy load, profile and speed it up",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the flaky payment api needs retries and a circuit breaker in the code",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "rename a column in the users table without downtime",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review the hotfix PR before we merge it",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec for the new incident dashboard feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "document the decision to adopt blameless postmortems in an ADR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "a few users intermittently hit a 500 on the orders page, track down why",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

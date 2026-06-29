@@ -1,0 +1,22 @@
+[
+  {"query": "this OrderProcessor class is 600 lines of nested ifs, untangle it without changing behavior", "should_trigger": true},
+  {"query": "before i add the new discount tier, this pricing module is too confusing to build on — clean it up first", "should_trigger": true},
+  {"query": "there's a ton of copy-pasted validation across our route handlers, consolidate it safely", "should_trigger": true},
+  {"query": "refactor utils.py, it's grown into a junk drawer of half-used helpers", "should_trigger": true},
+  {"query": "the auth middleware has three layers of wrappers that all do almost the same thing, simplify it", "should_trigger": true},
+  {"query": "i keep getting lost in this state machine — make it readable but keep all the tests green", "should_trigger": true},
+  {"query": "we have dead feature flags scattered everywhere, can you tidy this up without breaking anything", "should_trigger": true},
+  {"query": "this React component takes a bunch of props nobody passes anymore, trim the surface", "should_trigger": true},
+  {"query": "the report builder is hard to follow, streamline the control flow without altering the output", "should_trigger": true},
+  {"query": "make this gnarly regex-heavy parser easier to maintain, behavior stays identical", "should_trigger": true},
+  {"query": "add a new pdf export format to the report builder", "should_trigger": false},
+  {"query": "the parser crashes on unicode input, find out why", "should_trigger": false},
+  {"query": "review my refactor PR before i merge it", "should_trigger": false},
+  {"query": "design the public api for our new plugin system", "should_trigger": false},
+  {"query": "our js bundle is 800KB gzipped, get it down", "should_trigger": false},
+  {"query": "write an ADR for why we're dropping the old ingestion pipeline", "should_trigger": false},
+  {"query": "squash these 8 commits and write a proper conventional commit message", "should_trigger": false},
+  {"query": "is this module even ready to start work on? check the requirements and deps", "should_trigger": false},
+  {"query": "i assumed this cache is thread-safe, verify that before i rely on it", "should_trigger": false},
+  {"query": "spec out the new billing flow with the edge cases", "should_trigger": false}
+]

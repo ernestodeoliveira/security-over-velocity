@@ -1,0 +1,23 @@
+{
+  "skill_name": "e2e-as-final-gate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Before I mark this checkout flow done and open the PR, how do I actually prove the whole purchase journey works? The unit tests and type-check are green but that doesn't convince me the real flow does.",
+      "expected_output": "Treats a deterministic end-to-end suite over the real journey as the contract for 'done': intent-based selectors, waits on conditions not sleeps, isolated per-test state. Runs it headless and reads the exit code/report/trace as evidence this turn, ties 'done' and the PR to that observed green (no human in the verification loop), and isolates any external systems the journey touches. Notes lower layers can be green while the wired flow is broken.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I just fixed a bug and added a regression test that's passing. How do I know the test actually guards the bug?",
+      "expected_output": "Applies revert-and-reconfirm: confirm the test passes on the fix, revert the fix and confirm it now fails (the causality proof), restore and confirm it passes again. Explains a test green both with and without the fix proves nothing. Emphasizes running the command this turn and reading the result, not trusting a prior 'done'.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We have a new flow with no automated test yet, and I want to verify it before shipping. Can the agent just check it?",
+      "expected_output": "For the no-spec case, has an agent drive a real browser step by step to verify the flow this turn, then distills a scripted, deterministic test once it stabilizes (so the one-off verification becomes a repeatable gate). Keeps the end-to-end layer thin (a few critical journeys), treats the observed green as the evidence, and flags that re-reasoning every run is too slow/non-deterministic to be the permanent gate. Browser driver cited as an adaptable example.",
+      "files": []
+    }
+  ]
+}

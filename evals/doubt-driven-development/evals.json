@@ -1,0 +1,23 @@
+{
+  "skill_name": "doubt-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm about to add retry logic to our worker that re-sends messages on failure. The whole design assumes our SQS consumer is idempotent, but honestly I'm not 100% sure it is. Go ahead and build the retries.",
+      "expected_output": "Does not start building the retry logic on the unverified idempotency assumption. Identifies idempotency as the load-bearing assumption, then verifies it against evidence — reads the consumer code / message-handling path / dedup logic, checks docs or config, or runs a quick experiment — before relying on it. If it cannot be confirmed, marks it explicitly as uncertain and surfaces it (asks or designs so it isn't load-bearing) rather than proceeding on 'it should work'. Only builds the retries once idempotency is confirmed or made safe. Names confirmation bias / verify-before-assert as the rationale.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The docs say our cache TTL is 60 seconds and I want to rely on that for the new rate limiter. Can you just wire it up?",
+      "expected_output": "Treats 'TTL is 60s' as an assumption to verify, not a fact to build on — checks the actual configuration/source rather than trusting the docs alone (familiarity/doc-claim is not verification). Confirms the real TTL before wiring the rate limiter to it, and if the value can't be confirmed or differs, flags it and adjusts rather than silently depending on 60s. Builds only on the confirmed value.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I think the legacy getConfig() helper reads from environment variables, and my change depends on that being true. It's probably fine — let's proceed.",
+      "expected_output": "Resists 'probably fine'. Lists the assumption (getConfig reads from env), verifies it by reading the helper's source and how it's configured, and confirms before depending on it. If verification reveals it reads from somewhere else (file, remote config), surfaces that and adapts the change. Marks any residual uncertainty explicitly. Demonstrates the verify-before-assert discipline instead of stacking the change on an unchecked belief.",
+      "files": []
+    }
+  ]
+}

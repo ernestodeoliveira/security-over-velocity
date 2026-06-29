@@ -1,0 +1,188 @@
+{
+  "skill_name": "api-and-interface-design",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when creating or changing any API, public schema, event payload, module boundary, or library signature that something else will call \u2014 a new /v2 endpoint, a partner webhook shape, an SDK method, an exported function \u2014 even when it 'seems internal and no one else uses it'. It designs the contract for its future callers so the surface stays small, evolves through additive and versioned change, and ships with tests that hold the promise; under Hyrum's Law every observable behavior eventually becomes someone's dependency, so the moment to get the boundary right is before it has users. For weighing competing designs at the system level, that's solution-design; for recording the chosen one as an ADR, that's documentation-and-adrs.",
+  "retrieval_date": "2026-06-25",
+  "summary": {
+    "total": 20,
+    "passed": 12,
+    "failed": 8,
+    "pass_rate": 0.6
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 2,
+    "pass_rate": 0.2
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 7,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 514.1,
+  "results": [
+    {
+      "query": "i'm adding a /v2/payments endpoint, help me design the request/response contract so we don't paint ourselves into a corner",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we're exposing a webhook payload schema to partners \u2014 design it so we can evolve it later without breaking them",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "refactor this internal billing module's interface \u2014 it's internal but three other teams import it",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "design the public method signatures for our new typescript sdk client",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we need to change the response shape of /users but a lot of consumers depend on it \u2014 how should we version this",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i'm defining a new event schema for the kafka bus, make it forward-compatible from the start",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "design the error contract for our api gateway \u2014 status codes, error body shape, the lot",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we keep leaking internal db field names into the json responses, help me lock down a clean public contract",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "add a discountCode field to the orders api without breaking existing clients",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "design the plugin interface so third parties can implement it safely against a stable surface",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the /payments endpoint returns 500 for some requests, find the bug",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the api is slow under load, optimize the p95 latency",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "implement the /users endpoint we already specced out",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review the PR that adds the new payments endpoint",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "is this third-party weather api safe to wire into our agent?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "document why we chose REST over gRPC for this service in an ADR",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "clean up this messy api client code without changing its behavior",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the spec and acceptance criteria for the payments feature",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "tag the release and bump the version number",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "add a column to the users table safely with no downtime",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

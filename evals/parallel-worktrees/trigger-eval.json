@@ -1,0 +1,22 @@
+[
+  {"query": "i've got 4 agents about to work on the same repo at once — how do i stop them stepping on each other's edits", "should_trigger": true},
+  {"query": "two coding agents keep hitting 'fatal: Unable to create .git/index.lock: File exists' when they run at the same time in my checkout", "should_trigger": true},
+  {"query": "i want each parallel agent to have its own branch and filesystem and merge back cleanly later", "should_trigger": true},
+  {"query": "running multiple agent sessions on one repo and one keeps switching branches under the other — how do i isolate them", "should_trigger": true},
+  {"query": "what's the right git setup for parallel agentic development on a single codebase", "should_trigger": true},
+  {"query": "my agents share a working directory and the staging area is a constant mess — fix the setup", "should_trigger": true},
+  {"query": "i need many isolated working copies of this repo that still share one history, then merge them in", "should_trigger": true},
+  {"query": "give each of my workers an isolated place to write so their edits don't collide before integration", "should_trigger": true},
+  {"query": "we run a fleet of agents writing to the same service repo simultaneously — how do we keep the history sane and integrate at the end", "should_trigger": true},
+  {"query": "before i fan three feature builds out concurrently in this project, how do i make sure they don't conflict in the same index", "should_trigger": true},
+  {"query": "decide which independent parts of this big task to fan out across agents", "should_trigger": false},
+  {"query": "make a full throwaway clone of the repo for an experiment", "should_trigger": false},
+  {"query": "split planning and implementation across two model tiers for this change", "should_trigger": false},
+  {"query": "help me resolve this nasty merge conflict in package.json", "should_trigger": false},
+  {"query": "set up the CI pipeline that blocks merges until tests pass", "should_trigger": false},
+  {"query": "i'm exploring an unfamiliar repo and want the heavy reading kept off my main context", "should_trigger": false},
+  {"query": "schedule an unattended nightly agent run on a budget", "should_trigger": false},
+  {"query": "how do i squash my commits before opening the PR", "should_trigger": false},
+  {"query": "verify the checkout flow end to end before i ship", "should_trigger": false},
+  {"query": "tune my spend on this long multi-agent session without losing quality", "should_trigger": false}
+]

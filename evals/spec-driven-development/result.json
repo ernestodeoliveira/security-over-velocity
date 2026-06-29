@@ -1,0 +1,188 @@
+{
+  "skill_name": "spec-driven-development",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when implementing any feature or non-trivial change, or whenever the correct behavior could be ambiguous \u2014 even if the user only describes the result and never asks for a 'spec'. It pins behavior in a written specification with acceptance criteria before code exists, so the model cannot fill ambiguity with confident guesses; for discovering which problem to spec, use discovery-and-definition-of-ready, and for choosing how to build it, use solution-design.",
+  "retrieval_date": "2026-06-27",
+  "summary": {
+    "total": 20,
+    "passed": 11,
+    "failed": 9,
+    "pass_rate": 0.55
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 1,
+    "pass_rate": 0.1
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 5,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 10995.3,
+  "results": [
+    {
+      "query": "We're adding a 'password reset via email' flow to the auth service. Ticket AUTH-214 just says 'reset forgotten password, should be secure'. Can you implement it?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Build the new CSV import feature in src/importers/csv.py \u2014 the requirements are a bit fuzzy but I think you get the gist.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "add a coupon code field to checkout. when the code is valid apply the discount. behavior for expired or stacked codes is kind of up in the air, just make it work",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Before I write any code for the notification batching feature, help me nail down exactly what correct behavior looks like, including the edge cases.",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "The PM wrote 'the search should be fast and relevant' for SRCH-30. That's the whole story. Can you start building the search endpoint?",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "implement the file upload limit. spec is vague on what happens at exactly the max size and just over it. go",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "We keep getting bugs in the discount engine because nobody wrote down what it's supposed to do. I want to pin the behavior with acceptance criteria before we touch the code again.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "Add retry logic to the webhook sender. Not sure how many retries or backoff we want \u2014 figure out something reasonable and ship it.",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "make the dashboard show 'no charges this period' when an invoice is zero. tiny change, just do it",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "We're about to build the multi-currency pricing feature. Can you write down the what and the why with testable acceptance criteria first so the model doesn't guess on rounding and conversion?",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I'm not even sure this feature is worth building yet \u2014 help me figure out whether the user problem behind FEAT-9 is real and ready to work on.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "We've agreed on what the rate limiter must do. Now help me choose between a token-bucket and a sliding-window approach and weigh the tradeoffs.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I already have clear acceptance criteria for the export feature. Walk me through writing the failing tests and going red-to-green.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Review this pull request for correctness, readability, and security before I merge it.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Is this user story ready to pull into the sprint? Help me check it against our Definition of Ready.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Help me decide the architecture for the new event pipeline \u2014 queues vs streams, sync vs async, where the boundaries go.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "I got code review feedback that seems technically wrong. Help me evaluate it before I blindly apply the suggestions.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "The login test is failing intermittently and I can't reproduce it. Help me debug the flaky behavior.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Set up the deterministic CI gates that must pass before any merge \u2014 lint, type-check, and the full test run.",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "Which of these three competing technical approaches should we pick for the caching layer, given our latency and cost constraints?",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

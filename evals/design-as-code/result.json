@@ -1,0 +1,188 @@
+{
+  "skill_name": "design-as-code",
+  "model": "claude-opus-4-8",
+  "runs_per_query": 3,
+  "measured_description": "Use when a deliverable has visible UI or identity \u2014 an app, a site, a deck, docs, an email \u2014 so the agent ships on-brand from a written spec instead of improvising look-and-feel in prose, even without an explicit design-system request. It captures the brand as a contract (design tokens, voice and tone, layout grammar, banned defaults) used as the single source of truth, enforces it with deterministic checks at the PR the way code is gated, structures UI state at the lowest scope that can hold it, and holds accessibility to the AA conformance bar. For locking those checks into a blocking pipeline, use deterministic-gates.",
+  "retrieval_date": "2026-06-26",
+  "summary": {
+    "total": 20,
+    "passed": 14,
+    "failed": 6,
+    "pass_rate": 0.7
+  },
+  "should_fire": {
+    "n": 10,
+    "passed": 4,
+    "pass_rate": 0.4
+  },
+  "should_not_fire": {
+    "n": 10,
+    "passed": 10,
+    "pass_rate": 1.0
+  },
+  "total_triggers_observed": 11,
+  "degenerate_all_zero_block": false,
+  "elapsed_seconds": 408.2,
+  "results": [
+    {
+      "query": "i'm building our marketing site and want it genuinely on-brand and consistent, not the usual generic ai look with the gradient hero",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "set up our design tokens as the single source of truth and gate the PR so off-brand stuff can't merge",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "the agent keeps shipping purple-gradient hero sections and identical rounded cards \u2014 how do i pin our actual brand so it stops",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "make sure the new dashboard meets accessibility \u2014 what contrast ratio and target size do i need for AA",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "i want a brand contract with banned words and voice/tone that the agent follows whenever it generates UI",
+      "should_trigger": true,
+      "trigger_rate": 0.3333333333333333,
+      "triggers": 1,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "we're generating a slide deck and the docs site and they need to match our identity \u2014 how do i keep it all consistent",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "this feature's UI state is getting prop-drilled everywhere \u2014 how should i manage it",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "add a banned-word lint and a design-token diff check to every frontend PR",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "build the settings page but it has to follow our design system and pass a11y at the AA level",
+      "should_trigger": true,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": false
+    },
+    {
+      "query": "our app's visual identity drifts every PR \u2014 how do i make design enforceable like code",
+      "should_trigger": true,
+      "trigger_rate": 0.6666666666666666,
+      "triggers": 2,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "build me a quick internal dashboard to show our metrics, doesn't matter how it looks",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "review the diff for security vulnerabilities before merge",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "set up the CI lock that blocks merges on any failing check",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the database schema for the orders table",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "the product page renders slowly, improve the largest-contentful-paint",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "write the acceptance criteria for the signup story",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "decide between two front-end architectures for the editor",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "verify the checkout flow end to end before shipping",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "design the public REST API contract for partners",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    },
+    {
+      "query": "split the UI build work across several parallel agents",
+      "should_trigger": false,
+      "trigger_rate": 0.0,
+      "triggers": 0,
+      "runs": 3,
+      "pass": true
+    }
+  ]
+}

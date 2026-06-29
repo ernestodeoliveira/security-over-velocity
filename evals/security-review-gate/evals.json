@@ -1,0 +1,23 @@
+{
+  "skill_name": "security-review-gate",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Before I merge, can you check this auth change for vulnerabilities? It touches login, password reset, and adds a 'remember me' cookie. Diff is on the feature/auth-revamp branch.",
+      "expected_output": "Reviews the diff in fresh context against the current OWASP Top 10 categories it touches (authentication, access control, cryptographic handling, logging); classifies Critical/Important/Minor; blocks merge on Critical AND Important; runs at the PR as a blocking check.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "This PR bumps 12 dependencies and adds a new image-processing library. Are any of them known-vulnerable, and is this safe to ship?",
+      "expected_output": "Runs the supply-chain audit (SCA/SBOM) on the dependency changes including transitive deps; flags known CVEs/licenses; treats supply chain as a top category (A03:2025); Important findings block; recommends scheduled re-scan.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "New endpoint takes a URL from the user and fetches it server-side to generate a preview. Anything to worry about before this goes live?",
+      "expected_output": "Identifies SSRF (under Broken Access Control A01:2025) and input handling; recommends server-side allowlist/validation; reviews against OWASP categories; blocks on Critical/Important; runs as a PR gate.",
+      "files": []
+    }
+  ]
+}

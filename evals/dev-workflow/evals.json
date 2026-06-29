@@ -1,0 +1,23 @@
+{
+  "skill_name": "dev-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm starting a new feature for our app — user profiles with avatar upload, a settings page, and email notifications. Where do I begin, and how do I run this end to end without skipping discipline?",
+      "expected_output": "Loads dev-workflow first as the entry-point master loop. Routes the unclear/greenfield intent to discovery-and-definition-of-ready for intent + Definition of Ready before any code, then drives the work in thin vertical slices through the phase sequence (context → cadence → build [solution-design / spec-driven-development / orchestrator-executor / test-driven-development / api-and-interface-design / doubt-driven-development / code-simplification] → review [code-review-gate + security-review-gate] → exit [definition-of-done + e2e-as-final-gate] → lock [deterministic-gates] → protect [agent-security] → measure [workflow-evals + ac-traceability-pipeline]). Loads only the sub-skill each phase needs, on demand — never the whole catalog. Pairs any accelerator (parallelism, rollout) with its anchoring guardrail. Closes each slice on evidence (DoD met, gates green, AC traced), not a status flag. Does NOT run one fixed linear pass over a whole feature, and does not re-implement each discipline itself.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We've kind of been winging this project — no real process, stuff slips through review and breaks. Set up a proper development workflow for the team, from idea to production.",
+      "expected_output": "Establishes the master loop: the route-by-task lookup (task type → entry skill), the per-slice phase sequence (intake → context → cadence → build → review → exit → lock → protect → measure), the cross-cutting levers, and the day-2 layer. States the founding rule — no speed pattern without the guardrail that anchors it. Makes the entry skill load first (and notes it can be locked deterministically via a session-start hook through deterministic-gates) rather than left to memory. Routes to each discipline's own skill instead of re-deriving the disciplines inline.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Product gave me a vague request to 'make onboarding better.' I'm not sure what to build yet. How do I work through this properly instead of just guessing at code?",
+      "expected_output": "Recognizes a vague idea as the task that arrived and routes to discovery-and-definition-of-ready to pin the real intent and gate on a Definition of Ready before any spec or code — explicitly not jumping to implementation. Then drives the resulting work through the loop per thin slice, loading the next phase's sub-skill on demand. Emphasizes routing by the actual task type rather than running a fixed sequence.",
+      "files": []
+    }
+  ]
+}
